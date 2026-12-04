@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Team vs Blue Team | DevFest Mumbai 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+:root{--ink:#0b0b0b;--cy:#5ce1e6;--paper:#fafafa;--bad:#ff2a2a;--ok:#00e676;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:#111114;font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow:hidden;color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--cy);color:var(--ink)}
+#vp{height:100%;position:relative;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px}
+.slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center}.slide.on{display:flex}
+.sc{width:1860px;height:1020px;background:var(--paper);border:5px solid var(--ink);box-shadow:14px 14px 0 var(--cy);padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background-image:linear-gradient(to right,#80808018 1px,transparent 1px),linear-gradient(to bottom,#80808018 1px,transparent 1px);background-size:32px 32px}
+.rt{--cy:#ff2a2a}
+.dk{background-color:#0f0f13;color:#fff;background-image:linear-gradient(to right,#ffffff0c 1px,transparent 1px),linear-gradient(to bottom,#ffffff0c 1px,transparent 1px)}
+.eb{font:800 22px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;background:#fff;color:var(--ink);padding:9px 22px;display:inline-block;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.eb b{color:var(--cy)}.dk .eb{background:#1a1a20;color:#fff;border-color:var(--cy);box-shadow:4px 4px 0 var(--cy)}
+.t{font-size:66px;font-weight:900;line-height:1.05;text-transform:uppercase;letter-spacing:-.03em;margin:14px 0 6px}
+.st{font-size:28px;font-weight:700;max-width:1600px;line-height:1.35;margin:0}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;margin:14px 0;gap:26px}
+.g{display:grid;gap:32px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr);gap:24px}
+.c{border:4px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);padding:28px;color:var(--ink)}
+.dk .c{box-shadow:8px 8px 0 var(--cy)}
+.cc{background:var(--cy)}.cd{background:#141419;color:#fff;border-color:var(--cy);box-shadow:8px 8px 0 var(--cy)}
+.c h3{font-size:32px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 10px;line-height:1.1}.cd h3{color:var(--cy)}
+.c p{font-size:25px;line-height:1.4;font-weight:600;margin:0 0 8px}
+.sm .c{padding:24px 28px}.sm h3{font-size:28px}.sm p{font-size:23px}
+.n{font:900 72px/1 'JetBrains Mono',monospace;margin-bottom:6px}
+.c p.pr{border-top:3px solid currentColor;padding-top:10px;margin:10px 0 0}
+.ft{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;border-top:4px solid var(--ink);padding-top:14px;font:800 22px 'JetBrains Mono',monospace}
+.dk .ft{border-color:var(--cy)}.ft span{background:var(--ink);color:var(--cy);padding:2px 12px;margin-right:12px}.dk .ft span{background:var(--cy);color:var(--ink)}
+.term{background:#0b0b0b;color:#e4e4e7;border:4px solid var(--cy);box-shadow:8px 8px 0 var(--cy);padding:22px 28px;font:600 23px/1.5 'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-word}
+.tk{color:#5ce1e6}.tg{color:var(--ok)}.tr{color:#ff6b6b}.tm{color:#a1a1aa}
+.lab{grid-template-columns:1.6fr 1fr}.lab .c p{font-size:24px}
+.x{font-size:26px;font-weight:700;line-height:1.4;background:var(--cy);color:var(--ink);border:4px solid var(--ink);padding:16px 26px;box-shadow:6px 6px 0 var(--ink)}.dk .x{box-shadow:6px 6px 0 #fff}
+.df{font:700 32px 'JetBrains Mono',monospace;max-width:1100px;margin:0 auto;text-align:left}.df div{padding:10px 22px;border-left:8px solid}
+.rm{background:#ff2a2a22;color:#c4001a;border-color:var(--bad)}.ad{background:#00e67622;color:#007a3d;border-color:var(--ok)}
+.vs{display:grid;grid-template-columns:260px 1fr 1fr;gap:14px 20px;align-items:stretch}
+.vs>div{border:3px solid var(--ink);padding:14px 20px;font-size:24px;font-weight:700;line-height:1.35;background:#fff}
+.vs .h{font:800 24px 'JetBrains Mono',monospace;text-transform:uppercase;background:var(--ink);color:#fff}
+.vs .r{border-color:var(--bad);box-shadow:5px 5px 0 var(--bad)}.vs .b{border-color:#0b0b0b;box-shadow:5px 5px 0 #5ce1e6}.vs .l{background:#5ce1e6;font-weight:900;text-transform:uppercase}
+#pb{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:5px;background:#5ce1e6;box-shadow:0 0 10px #5ce1e6;transition:width .25s;z-index:100}
+body.fs #pb{display:none}
+.a{opacity:0}.slide.on .a,.slide.on .eb,.slide.on .t{animation:slam .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*.2s + .15s)}.slide.on .eb{animation-delay:0s}.slide.on .t{animation-delay:.1s}
+@keyframes slam{from{opacity:0;transform:translate(26px,26px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.a{opacity:1}.slide.on *{animation:none!important}}
+</style></head>
+<body>
+<div id="pb"></div>
+<div id="vp"><div id="stage">
+
+<div class="slide on" data-d="60"><div class="sc"><div class="hd"><span class="eb"><b>&gt;</b> Session // Cloud security</span></div>
+<div class="bd" style="text-align:center;gap:30px">
+<div class="a" style="font-size:56px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em">DevFest Mumbai 2026</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:34px">
+<div class="a" style="--i:2;font-size:118px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:1;background:var(--bad);color:#fff;padding:8px 38px;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink)">Red Team</div>
+<div class="a" style="--i:3;font:900 56px 'JetBrains Mono',monospace">vs</div>
+<div class="a" style="--i:4;font-size:118px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:1;background:var(--cy);color:var(--ink);padding:8px 38px;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink)">Blue Team</div></div>
+<p class="st a" style="--i:5;margin:0 auto">Who they are, what they do, and the cloud products behind each role</p>
+<div class="df a" style="--i:7"><div class="rm">- break it before attackers do</div><div class="ad">+ defend it before it breaks</div></div></div></div></div>
+
+<div class="slide" data-d="90"><div class="sc dk"><div class="hd"><span class="eb"><b>&gt;</b> The big picture</span><h2 class="t">Two teams, one goal</h2></div>
+<div class="bd"><div class="g g3">
+<div class="c cd a" style="border-color:var(--bad);box-shadow:8px 8px 0 var(--bad)"><h3 style="color:var(--bad)">Red team</h3><p>The authorized attackers. They think like an adversary and break in to prove where you’re weak.</p></div>
+<div class="c cd a"><h3>Blue team</h3><p>The defenders. They harden, monitor, detect and respond so attacks fail or get caught fast.</p></div>
+<div class="c a" style="background:#a855f7;color:#fff"><h3>Purple team</h3><p>Both sides sharing findings in real time, so every test makes defence better.</p></div></div>
+<p class="st a" style="--i:5">Agenda: Red team, then Blue team, then side by side and Q&amp;A.</p></div></div></div>
+
+<div class="slide" data-d="110"><div class="sc rt"><div class="hd"><span class="eb"><b>&gt;</b> Red team // the role</span><h2 class="t">Break in, with permission</h2></div>
+<div class="bd"><div class="g g5">
+<div class="c a"><div class="n">1</div><h3>Recon</h3><p>Hunt for exposed buckets, subdomains, public IPs and leaked repos.</p></div>
+<div class="c cc a"><div class="n">2</div><h3>Get in</h3><p>Leaked key, phished login or a vulnerable web app.</p></div>
+<div class="c a"><div class="n">3</div><h3>Escalate</h3><p>Abuse over-powered roles or impersonate a strong service account.</p></div>
+<div class="c cc a"><div class="n">4</div><h3>Move</h3><p>Hop across projects, VMs and clusters using stolen tokens.</p></div>
+<div class="c a"><div class="n">5</div><h3>Goal</h3><p>Reach the data, prove admin access, then write the report.</p></div></div>
+<p class="st a" style="--i:7">The deliverable isn’t the hack. It’s the fix list, under a written scope and rules of engagement.</p></div></div></div>
+
+<div class="slide" data-d="100"><div class="sc dk rt"><div class="hd"><span class="eb"><b>&gt;</b> Red team // targets</span><h2 class="t">Where red teams look in the cloud</h2></div>
+<div class="bd sm"><div class="g g3">
+<div class="c a"><h3>Public storage</h3><p>Buckets open to allUsers or allAuthenticatedUsers.</p><p class="pr"><b>Check: Cloud Storage</b> bucket IAM and Public Access Prevention.</p></div>
+<div class="c cc a"><h3>Over-privileged identities</h3><p>Owner or Editor on service accounts, plus old downloaded keys.</p><p class="pr"><b>Check: Cloud IAM</b> roles and IAM Recommender insights.</p></div>
+<div class="c a"><h3>Metadata server</h3><p>A web bug (SSRF) can fetch a VM’s service account token.</p><p class="pr"><b>Check: Compute Engine</b> VM service accounts and metadata access.</p></div>
+<div class="c cc a"><h3>Leaked secrets</h3><p>Keys in Git history, CI logs, container images and .env files.</p><p class="pr"><b>Check: Secret Manager</b> where secrets live and who can read them.</p></div>
+<div class="c a"><h3>Open networks</h3><p>Firewall rules allowing 0.0.0.0/0 to SSH, RDP or databases.</p><p class="pr"><b>Check: VPC firewall</b> rules open to the whole internet.</p></div>
+<div class="c cc a"><h3>Unpatched apps</h3><p>Old dependencies, vulnerable images, exposed Kubernetes APIs.</p><p class="pr"><b>Check: Artifact Registry</b> image vulnerability scan results.</p></div></div></div></div></div>
+
+<div class="slide" data-d="110"><div class="sc rt"><div class="hd"><span class="eb"><b>&gt;</b> Red team // toolkit</span><h2 class="t">Tools and related products</h2></div>
+<div class="bd"><div class="g" style="grid-template-columns:1fr 1.5fr">
+<div class="c cc a"><h3>Common tools</h3><p><b>Nmap</b>: map open ports</p><p><b>Burp Suite</b>: attack web apps</p><p><b>Prowler, ScoutSuite</b>: audit cloud config</p><p><b>gitleaks, TruffleHog</b>: find secrets</p><p><b>Metasploit</b>: exploit frameworks</p></div>
+<div class="c cd a" style="--i:2"><h3>Google Cloud products</h3><p><b>Mandiant Offensive Security:</b> expert red team and pen test services.</p><p><b>Web Security Scanner:</b> crawls your app for XSS and outdated libraries.</p><p><b>Cloud Asset Inventory:</b> lists every resource, like an attacker’s map.</p><p><b>Policy Analyzer:</b> shows who can reach what.</p><p><b>Google Threat Intelligence:</b> real attacker tactics from Mandiant and VirusTotal.</p></div></div>
+<div class="x a" style="--i:5"><b>Rules of engagement:</b> written scope, your own projects only, and follow Google Cloud’s acceptable use and pen-test policies.</div></div></div></div>
+
+<div class="slide" data-d="120"><div class="sc dk rt"><div class="hd"><span class="eb"><b>&gt;</b> Red team // demo</span><h2 class="t">One misconfig leads to the next</h2></div>
+<div class="bd"><div class="g lab"><div class="term a" style="font-size:21px"><div class="tm"># 1. Recon: is the bucket public?</div><div class="tk">$ curl -s https://storage.googleapis.com/acme-backups-prod/</div><div class="tr">&lt;Key&gt;db-dump-2026.sql.gz&lt;/Key&gt;</div><div class="tm"># 2. An SSRF bug reaches the metadata server</div><div class="tk">$ curl -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token</div><div class="tr">{"access_token":"ya29.c.b0Aaek...","expires_in":3599}</div><div class="tm"># 3. Use the stolen token</div><div class="tk">$ CLOUDSDK_AUTH_ACCESS_TOKEN=$TOKEN gcloud storage ls</div><div class="tr">gs://acme-backups-prod  gs://acme-customer-exports</div></div>
+<div class="c cc a" style="--i:3"><h3>The report says</h3><p>1. Bucket is publicly listable.</p><p>2. App can be tricked into calling internal URLs.</p><p>3. VM service account can read every bucket.</p><p><b>Lab projects only.</b> Never test what you don’t own.</p></div></div></div></div></div>
+
+<div class="slide" data-d="45"><div class="sc dk"><div class="hd"><span class="eb"><b>&gt;</b> Switching sides</span></div>
+<div class="bd" style="text-align:center"><div class="a" style="font-size:64px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em">Now flip the table</div>
+<div class="a" style="--i:3;font-size:200px;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:1;color:var(--ink);background:var(--cy);display:inline-block;padding:6px 50px;margin:0 auto;border:5px solid #fff">Blue Team</div>
+<p class="st a" style="--i:6;margin:0 auto">Defend. Detect. Respond. Recover.</p></div></div></div>
+
+<div class="slide" data-d="100"><div class="sc"><div class="hd"><span class="eb"><b>&gt;</b> Blue team // the role</span><h2 class="t">Defend every door, every day</h2></div>
+<div class="bd"><div class="g g5">
+<div class="c cc a"><div class="n">1</div><h3>Identify</h3><p>Know every asset, its owner and where sensitive data lives.</p></div>
+<div class="c a"><div class="n">2</div><h3>Protect</h3><p>Least privilege, hardening, encryption and secure defaults.</p></div>
+<div class="c cc a"><div class="n">3</div><h3>Detect</h3><p>Logs, alerts and threat hunting catch odd behaviour fast.</p></div>
+<div class="c a"><div class="n">4</div><h3>Respond</h3><p>Contain, investigate and fix the root cause using playbooks.</p></div>
+<div class="c cc a"><div class="n">5</div><h3>Recover</h3><p>Restore from clean backups, learn, then harden again.</p></div></div>
+<p class="st a" style="--i:7">Attackers need one gap. Defenders must cover all of them. These are the five classic NIST CSF functions.</p></div></div></div>
+
+<div class="slide" data-d="100"><div class="sc dk"><div class="hd"><span class="eb"><b>&gt;</b> Blue team // focus areas</span><h2 class="t">Where blue teams look in the cloud</h2></div>
+<div class="bd sm"><div class="g g3">
+<div class="c a"><h3>Public storage</h3><p>Lock buckets down so nothing is exposed by accident.</p><p class="pr"><b>Check: Cloud Storage</b> Public Access Prevention and uniform bucket-level access.</p></div>
+<div class="c cc a"><h3>Identities</h3><p>Trim broad roles and retire long-lived service account keys.</p><p class="pr"><b>Check: Cloud IAM</b> and IAM Recommender for unused permissions.</p></div>
+<div class="c a"><h3>VM access</h3><p>Give each workload its own minimal service account.</p><p class="pr"><b>Check: Compute Engine</b> service accounts and metadata settings.</p></div>
+<div class="c cc a"><h3>Secrets</h3><p>Keep secrets out of code, limit readers and rotate them.</p><p class="pr"><b>Check: Secret Manager</b> access policies and rotation.</p></div>
+<div class="c a"><h3>Networks</h3><p>Close every port that doesn’t need to be open.</p><p class="pr"><b>Check: VPC firewall</b> rules and Firewall Insights.</p></div>
+<div class="c cc a"><h3>Apps and images</h3><p>Scan and patch before anything ships.</p><p class="pr"><b>Check: Artifact Registry</b> scan results and Security Command Center findings.</p></div></div></div></div></div>
+
+<div class="slide" data-d="110"><div class="sc dk"><div class="hd"><span class="eb"><b>&gt;</b> Blue team // prevent</span><h2 class="t">Lock the doors first</h2></div>
+<div class="bd sm"><div class="g g3">
+<div class="c cc a"><h3>Cloud IAM</h3><p>Least-privilege roles. IAM Recommender suggests removing unused permissions.</p></div>
+<div class="c cd a"><h3>Organization Policy</h3><p>Guardrails across all projects, like blocking public buckets or key creation.</p></div>
+<div class="c cc a"><h3>VPC Service Controls</h3><p>A perimeter around Google APIs and data to stop exfiltration.</p></div>
+<div class="c cd a"><h3>Cloud Armor</h3><p>WAF and DDoS protection for apps behind a Cloud Load Balancer.</p></div>
+<div class="c cc a"><h3>Cloud KMS + Secret Manager</h3><p>Manage encryption keys and keep secrets out of your code.</p></div>
+<div class="c cd a"><h3>Sensitive Data Protection</h3><p>Find and mask PII in storage and databases (formerly Cloud DLP).</p></div></div></div></div></div>
+
+<div class="slide" data-d="110"><div class="sc"><div class="hd"><span class="eb"><b>&gt;</b> Blue team // detect + respond</span><h2 class="t">See everything, act fast</h2></div>
+<div class="bd sm"><div class="g g3">
+<div class="c cc a"><h3>Security Command Center</h3><p>One view of misconfigurations, vulnerabilities and threats. Higher tiers add threat detection and attack path simulation.</p></div>
+<div class="c cd a"><h3>Cloud Logging + Audit Logs</h3><p>Who did what, where and when. Admin Activity logs are on by default; enable Data Access logs.</p></div>
+<div class="c cc a"><h3>Cloud IDS</h3><p>Network threat detection that inspects traffic inside your VPC.</p></div>
+<div class="c cd a"><h3>Google Security Operations</h3><p>Cloud-scale SIEM and SOAR (formerly Chronicle) to hunt and automate response.</p></div>
+<div class="c cc a"><h3>Google Threat Intelligence</h3><p>Mandiant and VirusTotal intel to spot known attacker infrastructure.</p></div>
+<div class="c cd a"><h3>Mandiant services</h3><p>Managed Defense for 24/7 monitoring, and Incident Response when it goes wrong.</p></div></div></div></div></div>
+
+<div class="slide" data-d="120"><div class="sc dk"><div class="hd"><span class="eb"><b>&gt;</b> Blue team // demo</span><h2 class="t">Catch it, contain it, prevent it</h2></div>
+<div class="bd"><div class="g lab"><div class="term a" style="font-size:21px"><div class="tm"># Detect: who changed the bucket permissions?</div><div class="tk">$ gcloud logging read 'protoPayload.methodName="storage.setIamPermissions"' --limit=1</div><div class="tg">principalEmail: intern-sa@acme-prod.iam.gserviceaccount.com</div><div class="tm"># Respond: close the bucket</div><div class="tk">$ gcloud storage buckets update gs://acme-backups-prod --public-access-prevention</div><div class="tm"># Contain: disable the suspect identity</div><div class="tk">$ gcloud iam service-accounts disable intern-sa@acme-prod.iam.gserviceaccount.com</div><div class="tm"># Prevent: enforce constraints/storage.publicAccessPrevention org-wide</div><div class="tg">Policy set. This can’t happen again.</div></div>
+<div class="c cc a" style="--i:3"><h3>The playbook</h3><p>1. Detect the odd change.</p><p>2. Contain the account.</p><p>3. Fix the root cause.</p><p>4. Recover clean data.</p><p>5. Add a guardrail, then share lessons.</p></div></div></div></div></div>
+
+<div class="slide" data-d="130"><div class="sc"><div class="hd"><span class="eb"><b>&gt;</b> Side by side</span><h2 class="t">Same incident, two views</h2></div>
+<div class="bd"><div class="vs a">
+<div class="h">Stage</div><div class="h" style="background:var(--bad)">Red sees</div><div class="h" style="background:#5ce1e6;color:var(--ink)">Blue does</div>
+<div class="l">Public bucket</div><div class="r">Lists it with one curl during recon.</div><div class="b">Org Policy blocks it. Command Center flags it.</div>
+<div class="l">Stolen token</div><div class="r">Impersonates the VM’s service account.</div><div class="b">Least privilege, Workload Identity, alerts on odd Audit Log activity.</div>
+<div class="l">Lateral move</div><div class="r">Hops between projects and networks.</div><div class="b">VPC Service Controls, firewall segmentation, Cloud IDS.</div>
+<div class="l">Exfiltration</div><div class="r">Copies the data out.</div><div class="b">Sensitive Data Protection, perimeters, SIEM alerts.</div></div></div></div></div>
+
+<div class="slide" data-d="120"><div class="sc dk"><div class="hd"><span class="eb"><b>&gt;</b> Takeaways // Q&amp;A</span><h2 class="t">Purple team: better together</h2></div>
+<div class="bd"><div class="g g4">
+<div class="c a" style="border-color:var(--bad);box-shadow:8px 8px 0 var(--bad)"><div class="n" style="color:var(--bad)">R</div><h3>Red finds gaps</h3><p>Always with scope and permission.</p></div>
+<div class="c cc a"><div class="n">B</div><h3>Blue closes them</h3><p>Guardrails, logs, detection, response.</p></div>
+<div class="c a" style="background:#a855f7;color:#fff"><div class="n">P</div><h3>Share and repeat</h3><p>Use MITRE ATT&amp;CK as the common language.</p></div>
+<div class="c cd a"><div class="n" style="color:var(--cy)">Go</div><h3>Start today</h3><p>Turn on Command Center, enable audit logs, set org policies.</p></div></div>
+<p class="st a" style="--i:6">Questions? Find us after the session.</p></div></div></div>
+
+</div></div>
+<script>
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.slide')],sl=ms=>new Promise(r=>setTimeout(r,ms));let i=0,cur=0,at,ap=0;
+S.forEach((s,k)=>{const f=document.createElement('div');f.className='ft';f.innerHTML='<div><span>DEVFEST MUMBAI 2026</span>RED TEAM × BLUE TEAM</div><div>'+(k+1)+' / '+S.length+'</div>';s.firstElementChild.appendChild(f);s.querySelectorAll('.a').forEach((e,j)=>{if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',j+1)});s.querySelectorAll('.term div').forEach(l=>l.dataset.x=l.textContent)});
+function fit(){const v=$('#vp');$('#stage').style.transform='scale('+Math.min(v.clientWidth/1920,v.clientHeight/1080)+')'}
+async function ty(el,t,k){el.textContent='';for(const ch of t){if(k!=cur)return 0;el.textContent+=ch;await sl(18)}return 1}
+async function run(term,k){const L=[...term.children];L.forEach(l=>{l.textContent='';l.style.visibility='hidden'});await sl(900);for(const l of L){if(k!=cur)return;l.style.visibility='visible';if(l.classList.contains('tk')){if(!await ty(l,l.dataset.x,k))return;await sl(350)}else{l.textContent=l.dataset.x;await sl(500)}}}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k==i));$('#pb').style.width=(i+1)/S.length*100+'%';try{history.replaceState(null,'','#s'+(i+1))}catch(e){}const k=++cur;S[i].querySelectorAll('.term').forEach(t=>run(t,k));clearTimeout(at);if(ap&&i<S.length-1)at=setTimeout(()=>go(i+1),(+S[i].dataset.d||60)*1000)}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+addEventListener('keydown',e=>{const sp=e.code==='Space'||e.key===' ';if(sp||['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))e.preventDefault();if(sp&&e.shiftKey){go(i-1);return}if(sp||['ArrowRight','PageDown','Enter'].includes(e.key))go(i+1);else if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);else if(e.key==='f'||e.key==='F')fs();else if(e.key==='a'||e.key==='A'){ap=!ap;go(i)}});
+$('#vp').onclick=e=>go(i+(e.clientX<innerWidth*.2?-1:1));
+let x0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX});addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientX-x0)>60){e.preventDefault();go(i+(e.changedTouches[0].clientX<x0?1:-1))}});
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);fit()});addEventListener('resize',fit);
+fit();go((parseInt((location.hash||'').slice(2))||1)-1);
+</script></body></html>
