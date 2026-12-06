@@ -94,12 +94,37 @@ async function main() {
             }
         }
 
+        // Prune stale future events: an existing event dated in the future
+        // that Luma no longer returns was cancelled/deleted (or deleted and
+        // recreated under a new id) on Luma, so its possibly bare/stale copy
+        // must not pop into view when its month arrives. Past events are
+        // always retained as history (blog/youtube links), even if Luma
+        // stops returning them. Guard: never prune if Luma returned nothing.
+        const prunedIds = new Set();
+        if (newEvents.length === 0) {
+            console.log('Warning: Luma returned no events; skipping pruning of stale future events.');
+        } else {
+            const now = new Date();
+            const newEventIds = new Set(newEvents.map(ev => ev.id));
+            existingEvents.forEach(ev => {
+                if (!ev.id || newEventIds.has(ev.id)) return;
+                const evDate = ev.raw_date ? new Date(ev.raw_date) : new Date(ev.date);
+                if (!isNaN(evDate) && evDate >= now) {
+                    prunedIds.add(ev.id);
+                    console.log(`Pruning stale future event (not on Luma): ${ev.id} | ${ev.title || ''} | ${ev.raw_date || ev.date || ''}`);
+                }
+            });
+            if (prunedIds.size > 0) {
+                console.log(`Pruned ${prunedIds.size} stale future event(s).`);
+            }
+        }
+
         // Merge and Sort
         const eventMap = new Map();
-        
-        // Add existing events to map
+
+        // Add existing events to map (except pruned ones)
         existingEvents.forEach(ev => {
-            if (ev.id) eventMap.set(ev.id, ev);
+            if (ev.id && !prunedIds.has(ev.id)) eventMap.set(ev.id, ev);
         });
 
         // Override with new events (update existing or add new)

@@ -773,12 +773,21 @@
                 }
                 
                 const now = new Date();
-                
+                // Only show upcoming events up to the end of next calendar month.
+                // Day 0 of (month + 2) is the last day of next month; JS Date
+                // handles the December -> January year rollover automatically.
+                const nextMonthEnd = new Date(now.getFullYear(), now.getMonth() + 2, 0, 23, 59, 59, 999);
+
                 data.forEach(ev => {
                     const evDate = ev.raw_date ? new Date(ev.raw_date) : new Date(ev.date);
-                    // Consider it upcoming if it is in the future
+                    // Consider it upcoming if it is in the future and within
+                    // this or next calendar month. Events further out stay in
+                    // events.json (so their details keep syncing) but are not
+                    // displayed until they enter this window.
                     if (evDate >= now) {
-                        upcomingEvents.push(ev);
+                        if (evDate <= nextMonthEnd) {
+                            upcomingEvents.push(ev);
+                        }
                     } else {
                         pastEvents.push(ev);
                     }
