@@ -1,0 +1,73 @@
+name: Sync Haxnation Blog
+
+on:
+  schedule:
+    # Run once a day at 00:30 UTC (06:00 IST)
+    - cron: '30 0 * * *'
+  workflow_dispatch: # Allow manual triggering
+
+permissions:
+  contents: write # Needed to push commits back to the repo
+
+concurrency:
+  group: sync-blog
+  cancel-in-progress: false
+
+jobs:
+  sync-blog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout main site
+        uses: actions/checkout@v4
+
+      - name: Checkout blog source
+        uses: actions/checkout@v4
+        with:
+          repository: haxnation/blog
+          ref: main
+          path: .blog-source
+          fetch-depth: 0 # full history for post dates from git log
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: .blog-source/package-lock.json
+
+      - name: Install blog dependencies
+        working-directory: .blog-source
+        run: npm ci --ignore-scripts
+
+      - name: Build blog for the /blog/ subpath
+        working-directory: .blog-source
+        env:
+          SITE_URL: https://haxnation.org
+          BASE_URL: /blog/
+          CI: true
+        run: |
+          # GitHub Pages serves this copy from a directory, so every route
+          # needs a trailing slash (the blog repo itself deploys root-mounted).
+          sed -i 's/trailingSlash: false/trailingSlash: true/' docusaurus.config.js
+          grep -q 'trailingSlash: true' docusaurus.config.js || { echo "trailingSlash patch failed"; exit 1; }
+          npm run build
+
+      - name: Sync build into /blog
+        run: |
+          rsync -a --delete .blog-source/build/ blog/
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A blog
+          if git diff --cached --quiet; then
+            echo "Blog is already up to date."
+            exit 0
+          fi
+          BLOG_SHA=$(git -C .blog-source rev-parse --short HEAD)
+          git commit -m "Auto-sync blog from haxnation/blog@${BLOG_SHA}"
+          git pull --rebase origin main
+          git push
