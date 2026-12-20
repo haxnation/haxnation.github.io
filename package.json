@@ -1,0 +1,25 @@
+{
+  "name": "haxnation.github.io",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haxnation/haxnation.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/haxnation/haxnation.github.io/issues"
+  },
+  "homepage": "https://github.com/haxnation/haxnation.github.io#readme",
+  "dependencies": {
+    "avoid-ai-writing-detector": "^3.42.0",
+    "jsdom": "^31.3.0"
+  }
+}
