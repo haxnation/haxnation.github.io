@@ -660,10 +660,11 @@
                     .slice(0, 3);
 
                 const eventCard = (event) => {
-                    const poster = event.image
-                        ? `<img src="${event.image}" alt="${event.title}" class="w-full aspect-square object-cover filter grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">`
+                    const slides = HaxGallery.slidesFor ? HaxGallery.slidesFor(event) : [];
+                    const imageSrc = slides.length ? slides[0] : event.image;
+                    const image = imageSrc
+                        ? `<img src="${imageSrc}" alt="${event.title}" class="w-full aspect-square object-cover filter grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">`
                         : `<div class="w-full aspect-square flex items-center justify-center bg-cyan text-ink font-black">EVENT</div>`;
-                    const image = HaxGallery.imageHtml(event, poster);
                     const link = event.blog || event.luma_url || 'https://haxnation.org/mumbai-chapter';
 
                     return `
