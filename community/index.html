@@ -197,18 +197,16 @@
         </div>
     </section>
 
-    <!-- Latest events -->
+    <!-- Community Happenings -->
     <section class="py-20 relative z-10 bg-canvas border-b-2 border-ink">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                <div>
-                    <h2 class="text-4xl sm:text-6xl font-black text-ink uppercase tracking-tighter leading-none">Latest Events</h2>
-                    <p class="text-ink font-mono mt-4">Recent and upcoming meetups from our chapters.</p>
-                </div>
-                <a href="https://lu.ma/user/usr-HkDJKoqznvMGZuW" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-block text-center">Book Events on Luma</a>
+            <div class="mb-12">
+                <h2 class="text-4xl sm:text-6xl font-black text-ink uppercase tracking-tighter leading-none">Community Happenings</h2>
+                <p class="text-ink font-mono mt-4">Recent meetups from Haxnation chapters. Mumbai today, more cities coming.</p>
             </div>
 
-            <div id="community-events" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+            <!-- Desktop/Tablet: Grid of events -->
+            <div id="community-events" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 hidden sm:grid">
                 <div class="card flex flex-col p-5 bg-canvas animate-pulse">
                     <div class="aspect-square bg-gray-200 mb-4"></div>
                     <div class="h-5 bg-gray-200 rounded mb-2 w-5/6"></div>
@@ -224,6 +222,28 @@
                     <div class="h-5 bg-gray-200 rounded mb-2 w-5/6"></div>
                     <div class="h-3 bg-gray-200 rounded w-1/2"></div>
                 </div>
+            </div>
+
+            <!-- Mobile: Events slideshow -->
+            <div id="community-events-slideshow" class="block sm:hidden">
+                <div class="relative overflow-hidden">
+                    <div id="community-events-slides" class="flex transition-transform duration-500 ease-in-out">
+                        <!-- Slides populated by JS -->
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button id="community-events-prev" type="button" aria-label="Previous event"
+                        class="w-8 h-8 flex items-center justify-center bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] font-black text-lg leading-none hover:bg-cyan">&#8249;</button>
+                    <div class="flex items-center gap-2" id="community-events-dots">
+                        <!-- Dots populated by JS -->
+                    </div>
+                    <button id="community-events-next" type="button" aria-label="Next event"
+                        class="w-8 h-8 flex items-center justify-center bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] font-black text-lg leading-none hover:bg-cyan">&#8250;</button>
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-10">
+                <a href="https://lu.ma/user/usr-HkDJKoqznvMGZuW" target="_blank" rel="noopener noreferrer" class="btn-primary text-center">Book Events on Luma</a>
             </div>
         </div>
     </section>
@@ -388,32 +408,81 @@
         </div>
     </footer>
 
+    <script src="/mumbai-chapter/gallery.js"></script>
     <script src="/assets/site.js"></script>
     <script>
-        // Latest events from the Mumbai chapter feed
+        // Shared mobile slideshow controller: manual controls + 5s autoplay
+        function setupSlideshow(opts) {
+            const { slides, dots, prev, next, count } = opts;
+            const AUTOPLAY_MS = 5000;
+            let current = 0;
+            let timer = null;
+
+            const paint = () => {
+                slides.style.transform = `translateX(-${current * 100}%)`;
+                [...dots.children].forEach((dot, i) => {
+                    dot.className = i === current
+                        ? 'w-2 h-2 rounded-full bg-ink transition-colors'
+                        : 'w-2 h-2 rounded-full bg-gray-400 transition-colors';
+                });
+            };
+            const goTo = (index) => {
+                current = (index + count) % count;
+                paint();
+            };
+            const restart = () => {
+                if (timer) clearInterval(timer);
+                if (count > 1) timer = setInterval(() => goTo(current + 1), AUTOPLAY_MS);
+            };
+            const move = (delta) => {
+                goTo(current + delta);
+                restart();
+            };
+
+            prev?.addEventListener('click', () => move(-1));
+            next?.addEventListener('click', () => move(1));
+            dots.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-slide]');
+                if (!btn) return;
+                goTo(Number(btn.dataset.slide));
+                restart();
+            });
+
+            goTo(0);
+            restart();
+        }
+
+        // Community Happenings from the chapter feed (same as the homepage)
         document.addEventListener('DOMContentLoaded', async () => {
             const container = document.getElementById('community-events');
-            if (!container) return;
+            const slidesContainer = document.getElementById('community-events-slides');
+            const dotsContainer = document.getElementById('community-events-dots');
+            if (!container && !slidesContainer) return;
 
             try {
-                const res = await fetch('/mumbai-chapter/events.json');
+                let res = await fetch('/mumbai-chapter/events.json');
+                if (!res.ok) res = await fetch('mumbai-chapter/events.json');
                 if (!res.ok) throw new Error('Events file not found');
                 const events = await res.json();
+                await HaxGallery.ready();
 
                 const latest = [...events]
+                    .filter(event => new Date(event.raw_date || event.date) <= new Date())
                     .sort((a, b) => new Date(b.raw_date || b.date) - new Date(a.raw_date || a.date))
                     .slice(0, 3);
 
-                container.innerHTML = latest.map(event => {
-                    const poster = event.image
-                        ? `<img src="${event.image}" alt="${event.title}" class="w-full aspect-square object-cover filter grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">`
+                const eventCard = (event) => {
+                    const slides = HaxGallery.slidesFor ? HaxGallery.slidesFor(event) : [];
+                    const imageSrc = slides.length ? slides[0] : event.image;
+                    const image = imageSrc
+                        ? `<img src="${imageSrc}" alt="${event.title}" class="w-full aspect-square object-cover filter grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">`
                         : `<div class="w-full aspect-square flex items-center justify-center bg-cyan text-ink font-black">EVENT</div>`;
-                    const link = event.luma_url || event.blog || '/mumbai-chapter/';
+                    const link = event.blog || event.luma_url || 'https://haxnation.org/mumbai-chapter';
 
                     return `
                         <article class="card flex flex-col p-5 bg-canvas">
                             <div class="border-2 border-ink mb-4 overflow-hidden shadow-[4px_4px_0_0_#0b0b0b]">
-                                ${poster}
+                                ${image}
                             </div>
                             <h3 class="text-base font-black text-ink uppercase mb-1 leading-tight">
                                 <a href="${link}" target="_blank" rel="noopener noreferrer" class="hover:text-cyan transition-colors">${event.title}</a>
@@ -423,15 +492,51 @@
                             <a href="${link}" target="_blank" rel="noopener noreferrer" class="btn-secondary text-center mt-auto block text-xs">View Event</a>
                         </article>
                     `;
-                }).join('');
+                };
+
+                // Desktop grid
+                if (container) {
+                    container.innerHTML = latest.map(eventCard).join('');
+                }
+
+                // Mobile slideshow
+                if (slidesContainer && latest.length > 0) {
+                    slidesContainer.innerHTML = latest.map((event, i) => `
+                        <div class="w-full shrink-0 flex-none" style="flex: 0 0 100%; max-width: 100%;">
+                            ${eventCard(event)}
+                        </div>
+                    `).join('');
+
+                    dotsContainer.innerHTML = latest.map((_, i) => `
+                        <button type="button" data-slide="${i}" aria-label="Go to event ${i + 1}" class="w-2 h-2 rounded-full ${i === 0 ? 'bg-ink' : 'bg-gray-400'} transition-colors"></button>
+                    `).join('');
+
+                    setupSlideshow({
+                        slides: slidesContainer,
+                        dots: dotsContainer,
+                        prev: document.getElementById('community-events-prev'),
+                        next: document.getElementById('community-events-next'),
+                        count: latest.length
+                    });
+                }
             } catch (e) {
                 console.warn('Chapter events load failed:', e);
-                container.innerHTML = `
-                    <div class="col-span-full card text-center py-12">
-                        <p class="text-ink font-mono mb-4">Unable to load latest events</p>
-                        <a href="/mumbai-chapter/" class="btn-primary inline-block">View All Events</a>
-                    </div>
-                `;
+                if (container) {
+                    container.innerHTML = `
+                        <div class="col-span-full card text-center py-12">
+                            <p class="text-ink font-mono mb-4">Unable to load latest events</p>
+                            <a href="/mumbai-chapter/" class="btn-primary inline-block">View All Events</a>
+                        </div>
+                    `;
+                }
+                if (slidesContainer) {
+                    slidesContainer.innerHTML = `
+                        <div class="w-full shrink-0 flex-none card text-center py-12">
+                            <p class="text-ink font-mono mb-4">Unable to load latest events</p>
+                            <a href="/mumbai-chapter/" class="btn-primary inline-block">View All Events</a>
+                        </div>
+                    `;
+                }
             }
         });
     </script>
