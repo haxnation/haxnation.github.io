@@ -335,7 +335,8 @@
                 </div>
             </div>
 
-            <div id="community-events" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+            <!-- Desktop/Tablet: Grid of events -->
+            <div id="community-events" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 hidden sm:block">
                 <!-- Latest chapter events loaded via JS from /mumbai-chapter/events.json -->
                 <div class="card flex flex-col p-5 bg-canvas animate-pulse">
                     <div class="aspect-square bg-gray-200 mb-4"></div>
@@ -351,6 +352,18 @@
                     <div class="aspect-square bg-gray-200 mb-4"></div>
                     <div class="h-5 bg-gray-200 rounded mb-2 w-5/6"></div>
                     <div class="h-3 bg-gray-200 rounded w-1/2"></div>
+                </div>
+            </div>
+
+            <!-- Mobile: Events slideshow -->
+            <div id="community-events-slideshow" class="block sm:hidden">
+                <div class="relative overflow-hidden">
+                    <div id="community-events-slides" class="flex transition-transform duration-500 ease-in-out">
+                        <!-- Slides populated by JS -->
+                    </div>
+                    <div class="flex justify-center gap-2 mt-4" id="community-events-dots">
+                        <!-- Dots populated by JS -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -630,7 +643,9 @@
         // 3. Fetch latest Mumbai chapter events from /mumbai-chapter/events.json
         document.addEventListener('DOMContentLoaded', async () => {
             const container = document.getElementById('community-events');
-            if (!container) return;
+            const slidesContainer = document.getElementById('community-events-slides');
+            const dotsContainer = document.getElementById('community-events-dots');
+            if (!container && !slidesContainer) return;
 
             try {
                 let res = await fetch('/mumbai-chapter/events.json');
@@ -644,7 +659,7 @@
                     .sort((a, b) => new Date(b.raw_date || b.date) - new Date(a.raw_date || a.date))
                     .slice(0, 3);
 
-                container.innerHTML = latest.map(event => {
+                const eventCard = (event) => {
                     const poster = event.image
                         ? `<img src="${event.image}" alt="${event.title}" class="w-full aspect-square object-cover filter grayscale hover:grayscale-0 transition-all duration-300" loading="lazy">`
                         : `<div class="w-full aspect-square flex items-center justify-center bg-cyan text-ink font-black">EVENT</div>`;
@@ -664,15 +679,53 @@
                             <a href="${link}" target="_blank" rel="noopener noreferrer" class="btn-secondary text-center mt-auto block text-xs">View Event</a>
                         </article>
                     `;
-                }).join('');
+                };
+
+                // Desktop grid
+                if (container) {
+                    container.innerHTML = latest.map(eventCard).join('');
+                }
+
+                // Mobile slideshow
+                if (slidesContainer && latest.length > 0) {
+                    slidesContainer.innerHTML = latest.map((event, i) => `
+                        <div class="w-full shrink-0 flex-none" style="flex: 0 0 100%; max-width: 100%;">
+                            ${eventCard(event)}
+                        </div>
+                    `).join('');
+
+                    // Dots
+                    dotsContainer.innerHTML = latest.map((_, i) => `
+                        <button class="w-2 h-2 rounded-full ${i === 0 ? 'bg-ink' : 'bg-gray-400'} transition-colors" onclick="goToSlide(${i})"></button>
+                    `).join('');
+
+                    let currentSlide = 0;
+                    window.goToSlide = (index) => {
+                        currentSlide = index;
+                        slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+                        [...dotsContainer.children].forEach((dot, i) => {
+                            dot.className = i === currentSlide ? 'w-2 h-2 rounded-full bg-ink transition-colors' : 'w-2 h-2 rounded-full bg-gray-400 transition-colors';
+                        });
+                    };
+                }
             } catch (e) {
                 console.warn('Chapter events load failed:', e);
-                container.innerHTML = `
-                    <div class="col-span-full card text-center py-12">
-                        <p class="text-ink font-mono mb-4">Unable to load latest events</p>
-                        <a href="/mumbai-chapter/" class="btn-primary inline-block">View All Events</a>
-                    </div>
-                `;
+                if (container) {
+                    container.innerHTML = `
+                        <div class="col-span-full card text-center py-12">
+                            <p class="text-ink font-mono mb-4">Unable to load latest events</p>
+                            <a href="/mumbai-chapter/" class="btn-primary inline-block">View All Events</a>
+                        </div>
+                    `;
+                }
+                if (slidesContainer) {
+                    slidesContainer.innerHTML = `
+                        <div class="w-full shrink-0 flex-none card text-center py-12">
+                            <p class="text-ink font-mono mb-4">Unable to load latest events</p>
+                            <a href="/mumbai-chapter/" class="btn-primary inline-block">View All Events</a>
+                        </div>
+                    `;
+                }
             }
         });
     </script>
