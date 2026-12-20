@@ -451,7 +451,7 @@
                 <div class="card contact-form">
                     <h3 class="text-2xl font-black text-ink uppercase mb-2">Send us a message</h3>
                     <h3 class="text-ink font-mono text-xs mb-6">We are always in the lookout for partners and sponsors!</h3>
-                    <form class="space-y-6">
+                    <form class="space-y-6" data-contact-form data-recipient="haxnation.mumbai@gmail.com">
                         <div>
                             <label for="name" class="label">Name</label>
                             <input type="text" id="name" name="name" required
@@ -472,6 +472,7 @@
                             <textarea id="message" name="message" rows="4" required
                                 class="input resize-none"></textarea>
                         </div>
+                        <p data-form-status class="hidden font-mono text-xs bg-cyan border-2 border-ink p-3 text-ink"></p>
                         <button type="submit"
                             class="btn-primary w-full text-center">
                             Send Message
@@ -613,6 +614,9 @@
                         <li><a href="#team" class="text-white hover:text-cyan transition-colors">Team</a></li>
                         <li><a href="#contact" class="text-white hover:text-cyan transition-colors">Contact</a>
                         </li>
+                        <li><a href="/community/" class="text-white hover:text-cyan transition-colors">Haxnation Community</a></li>
+                        <li><a href="/sponsor/" class="text-white hover:text-cyan transition-colors">Sponsorship</a></li>
+                        <li><a href="/services/" class="text-white hover:text-cyan transition-colors">Services</a></li>
                     </ul>
                 </div>
 
@@ -652,6 +656,7 @@
         </div>
     </div>
 
+    <script src="/assets/site.js"></script>
     <script src="/mumbai-chapter/gallery.js"></script>
     <script>
         let upcomingEvents = [];

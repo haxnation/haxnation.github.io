@@ -70,11 +70,11 @@
                     </span>
                 </div>
                 <div class="hidden md:flex items-center space-x-8 font-mono text-sm font-bold uppercase">
-                    <a href="#offerings" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Offerings</a>
-                    <a href="#about" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">About</a>
+                    <a href="/services/" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Services</a>
+                    <a href="/community/" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Community</a>
+                    <a href="/sponsor/" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Sponsorship</a>
                     <a href="#products" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Products</a>
                     <a href="/blog/" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Blog</a>
-                    <a href="#community" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Community</a>
                     <a href="#contact" class="btn-primary py-2 px-4 text-xs ml-4">Contact</a>
                 </div>
                 <div class="md:hidden">
@@ -91,11 +91,11 @@
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden fixed z-40 bg-white border-b-2 border-ink w-full">
         <div class="px-4 pt-2 pb-3 space-y-1 font-mono text-sm font-bold uppercase">
-            <a href="#offerings" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Offerings</a>
-            <a href="#about" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">About</a>
+            <a href="/services/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Services</a>
+            <a href="/community/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Community</a>
+            <a href="/sponsor/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Sponsorship</a>
             <a href="#products" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Products</a>
             <a href="/blog/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Blog</a>
-            <a href="#community" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Community</a>
             <a href="#contact" class="block mx-3 my-2 btn-primary text-center">Contact</a>
         </div>
     </div>
@@ -133,6 +133,7 @@
                     Offerings
                 </h2>
                 <p class="text-ink font-mono mt-4">Select a module to view associated services and plans.</p>
+                <a href="/services/" class="inline-block mt-4 btn-secondary">View Full Services &rarr;</a>
             </div>
 
             <!-- Tabs -->
@@ -152,7 +153,7 @@
                         <p class="text-ink font-mono text-sm mb-6 flex-1">
                             Crafted customized Capture The Flag challenges for national, local, and collegiate competitions across various difficulty levels.
                         </p>
-                        <a href="#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
+                        <a href="/services/#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
                     </div>
                     <div class="card flex flex-col h-full">
                         <div class="w-12 h-12 bg-cyan border-2 border-ink flex items-center justify-center mb-4 shadow-[2px_2px_0_0_#0b0b0b]">
@@ -162,7 +163,7 @@
                         <p class="text-ink font-mono text-sm mb-6 flex-1">
                             Tailored CTF experiences for individuals and institutions seeking to enhance cybersecurity skills with practical theory application.
                         </p>
-                        <a href="#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
+                        <a href="/services/#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
                     </div>
                     <div class="card flex flex-col h-full">
                         <div class="w-12 h-12 bg-cyan border-2 border-ink flex items-center justify-center mb-4 shadow-[2px_2px_0_0_#0b0b0b]">
@@ -172,7 +173,7 @@
                         <p class="text-ink font-mono text-sm mb-6 flex-1">
                             Simplifying cybersecurity complexities by offering curriculum design services to help universities deliver accurate content.
                         </p>
-                        <a href="#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
+                        <a href="/services/#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
                     </div>
                     <div class="card flex flex-col h-full">
                         <div class="w-12 h-12 bg-cyan border-2 border-ink flex items-center justify-center mb-4 shadow-[2px_2px_0_0_#0b0b0b]">
@@ -182,7 +183,7 @@
                         <p class="text-ink font-mono text-sm mb-6 flex-1">
                             Engaging speakers and tailored sessions to ensure university students are captivated and understand cybersecurity thoroughly.
                         </p>
-                        <a href="#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
+                        <a href="/services/#contact" class="btn-primary text-center text-xs block w-full">Contact Sales</a>
                     </div>
                 </div>
             </div>
@@ -449,8 +450,11 @@
                 </div>
             </div>
             
-            <div class="mt-12">
-                <a href="https://haxnation.org/mumbai-chapter" class="btn-primary inline-block">
+            <div class="mt-12 flex flex-col sm:flex-row gap-4">
+                <a href="/community/" class="btn-primary inline-block text-center">
+                    Explore The Community
+                </a>
+                <a href="/mumbai-chapter/" class="btn-secondary inline-block text-center py-3">
                     View All Events
                 </a>
             </div>
@@ -502,23 +506,24 @@
                 </div>
                 
                 <div class="md:col-span-3">
-                    <form class="card bg-white space-y-4">
+                    <form class="card bg-white space-y-4" data-contact-form data-recipient="corphaxnation@gmail.com">
                         <div>
-                            <label class="label">Name</label>
-                            <input type="text" placeholder="John Doe" class="input" id="name" name="name">
+                            <label class="label" for="name">Name</label>
+                            <input type="text" placeholder="John Doe" class="input" id="name" name="name" required>
                         </div>
                         <div>
-                            <label class="label">Email Address</label>
-                            <input type="email" placeholder="john@example.com" class="input" id="email" name="email">
+                            <label class="label" for="email">Email Address</label>
+                            <input type="email" placeholder="john@example.com" class="input" id="email" name="email" required>
                         </div>
                         <div>
-                            <label class="label">Subject</label>
-                            <input type="text" placeholder="Consulting Inquiry" class="input" id="subject" name="subject">
+                            <label class="label" for="subject">Subject</label>
+                            <input type="text" placeholder="Consulting Inquiry" class="input" id="subject" name="subject" required>
                         </div>
                         <div>
-                            <label class="label">Message</label>
-                            <textarea placeholder="Enter your message here..." rows="4" id="message" name="message" class="input resize-none"></textarea>
+                            <label class="label" for="message">Message</label>
+                            <textarea placeholder="Enter your message here..." rows="4" id="message" name="message" class="input resize-none" required></textarea>
                         </div>
+                        <p data-form-status class="hidden font-mono text-xs bg-cyan border-2 border-ink p-3"></p>
                         <button type="submit" class="btn-primary w-full mt-4">
                             Send Message
                         </button>
@@ -555,10 +560,11 @@
                 <div>
                     <h4 class="text-xl font-black uppercase tracking-widest mb-4">Quick Links</h4>
                     <ul class="space-y-2 font-mono text-sm">
-                        <li><a href="#offerings" class="text-gray-400 hover:text-cyan transition-colors">> Offerings</a></li>
-                        <li><a href="#about" class="text-gray-400 hover:text-cyan transition-colors">> About</a></li>
+                        <li><a href="/services/" class="text-gray-400 hover:text-cyan transition-colors">> Services</a></li>
+                        <li><a href="/community/" class="text-gray-400 hover:text-cyan transition-colors">> Community</a></li>
+                        <li><a href="/sponsor/" class="text-gray-400 hover:text-cyan transition-colors">> Sponsorship</a></li>
                         <li><a href="#products" class="text-gray-400 hover:text-cyan transition-colors">> Products</a></li>
-                        <li><a href="#community" class="text-gray-400 hover:text-cyan transition-colors">> Community</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-cyan transition-colors">> About</a></li>
                         <li><a href="#contact" class="text-gray-400 hover:text-cyan transition-colors">> Contact</a></li>
                     </ul>
                 </div>
@@ -567,6 +573,7 @@
                 <div>
                     <h4 class="text-xl font-black uppercase tracking-widest mb-4">Resources</h4>
                     <ul class="space-y-2 font-mono text-sm">
+                        <li><a href="/mumbai-chapter/" class="text-gray-400 hover:text-cyan transition-colors">> Mumbai Chapter</a></li>
                         <li><a href="https://jobs.haxnation.org/" class="text-gray-400 hover:text-cyan transition-colors">> Haxnation Jobs</a></li>
                         <li><a href="https://ctf.haxnation.org/" class="text-gray-400 hover:text-cyan transition-colors">> CTF Platform</a></li>
                         <li><a href="https://github.com/A-Y-U-S-H-Y-A/project-haxnation" class="text-gray-400 hover:text-cyan transition-colors">> Open Source Repo</a></li>
@@ -590,6 +597,7 @@
         </div>
     </footer>
 
+    <script src="/assets/site.js"></script>
     <script src="/mumbai-chapter/gallery.js"></script>
     <script>
         // Haxnation Neobrutalist JS Enhancements

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsorship - Haxnation | Sponsor Us &amp; What We Sponsor</title>
+    <meta name="description" content="Sponsor Haxnation events and community meetups, or apply for Haxnation college CTF sponsorship. Sponsorship tiers, benefits and details for collaborative events.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="/favicon.ico" title="Favicon"/>
+    <meta name="google-adsense-account" content="ca-pub-9745129344775701">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: '#fafafa', ink: '#0b0b0b', card: '#ffffff',
+                        cyan: '#5ce1e6', danger: '#ff2a2a',
+                        success: '#00e676', warning: '#ffeb3b'
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn-primary {
+                @apply font-mono uppercase tracking-widest font-bold bg-cyan text-ink border-2 border-ink px-6 py-3 shadow-[4px_4px_0_0_#0b0b0b] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#0b0b0b] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-75 focus:outline-none focus:ring-2 focus:ring-cyan focus:ring-offset-2;
+            }
+            .btn-secondary {
+                @apply font-mono text-xs font-bold uppercase tracking-widest bg-white text-ink border-2 border-ink px-4 py-2 hover:bg-ink hover:text-white transition-colors duration-0 shadow-[2px_2px_0_0_#0b0b0b] focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2;
+            }
+            .card {
+                @apply bg-white border-2 border-ink p-6 shadow-[6px_6px_0_0_#0b0b0b] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0_0_#0b0b0b] transition-all duration-75;
+            }
+            .input {
+                @apply border-2 border-ink bg-white p-3 font-mono text-sm rounded-none focus:outline-none focus:ring-0 focus:border-cyan focus:bg-ink focus:text-cyan transition-colors duration-75 w-full shadow-[inset_2px_2px_0_0_#e5e5e5];
+            }
+            .label {
+                @apply font-mono text-[10px] font-bold uppercase mb-1 block text-ink;
+            }
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body id="top" class="bg-canvas text-ink font-sans min-h-screen antialiased selection:bg-cyan selection:text-ink smooth-scroll">
+    <div class="fixed inset-0 pointer-events-none bg-[linear-gradient(to_right,#80808020_1px,transparent_1px),linear-gradient(to_bottom,#80808020_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 left-0 right-0 z-50 border-b-2 border-ink bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" title="Back to Haxnation Home" class="flex items-center">
+                        <img src="/images/logo.png" alt="Haxnation Logo" class="h-6 w-auto block object-contain filter">
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8 font-mono text-sm font-bold uppercase">
+                    <a href="/services/" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Services</a>
+                    <a href="/community/" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Community</a>
+                    <a href="/sponsor/" aria-current="page" class="text-ink border-b-4 border-cyan pb-1 transition-colors block">Sponsorship</a>
+                    <a href="/#products" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Products</a>
+                    <a href="/blog/" class="text-ink hover:text-cyan border-b-4 border-transparent hover:border-cyan pb-1 transition-colors block">Blog</a>
+                    <a href="#contact" class="btn-primary py-2 px-4 text-xs ml-4">Get Started</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-ink hover:text-cyan focus:outline-none border-2 border-ink p-1 shadow-[2px_2px_0_0_#0b0b0b] bg-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Toggle menu">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden fixed z-40 bg-white border-b-2 border-ink w-full">
+        <div class="px-4 pt-2 pb-3 space-y-1 font-mono text-sm font-bold uppercase">
+            <a href="/services/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Services</a>
+            <a href="/community/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Community</a>
+            <a href="/sponsor/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Sponsorship</a>
+            <a href="/#products" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Products</a>
+            <a href="/blog/" class="block px-3 py-2 text-ink hover:bg-ink hover:text-white transition-colors border-2 border-transparent hover:border-ink">Blog</a>
+            <a href="#contact" class="block mx-3 my-2 btn-primary text-center">Get Started</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="relative z-10 border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 md:py-24">
+            <div class="max-w-4xl">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest mb-4 bg-white border-2 border-ink px-3 py-1 inline-block shadow-[2px_2px_0_0_#0b0b0b]">// Sponsorship</p>
+                <h1 class="text-5xl md:text-7xl font-black text-ink uppercase tracking-tighter leading-none mb-6">
+                    Partner With <br/><span class="text-cyan border-b-4 border-ink pb-2 inline-block shadow-[inset_0_-20px_0_0_#0b0b0b] text-white bg-ink px-4 mt-2">Haxnation</span>
+                    <span class="inline-block w-4 h-[0.8em] bg-cyan animate-pulse align-middle ml-2 border-2 border-ink"></span>
+                </h1>
+                <p class="text-lg md:text-xl text-ink font-mono mb-10 max-w-3xl bg-white border-2 border-ink p-4 shadow-[4px_4px_0_0_#0b0b0b]">
+                    Two ways to work with us: sponsor our events and reach a sharp, engaged cybersecurity audience &mdash; or let Haxnation sponsor the CTF at your college event.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="btn-primary text-center">Become a Sponsor</a>
+                    <a href="#contact" class="btn-secondary text-center py-3 text-sm js-college-cta">Apply for College CTF Sponsorship</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs + Panels -->
+    <section id="sponsorship" class="py-20 relative z-10 bg-canvas border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-tabs data-tabs-default="sponsor-us">
+
+            <div class="flex gap-4 mb-12 border-b-4 border-ink font-mono text-sm font-bold uppercase tracking-widest overflow-x-auto pb-4">
+                <button type="button" data-tab="sponsor-us" aria-selected="true" class="tab-btn active text-ink bg-cyan border-2 border-ink px-4 py-2 shadow-[4px_4px_0_0_#0b0b0b] transition-all whitespace-nowrap">Sponsor Haxnation</button>
+                <button type="button" data-tab="we-sponsor" aria-selected="false" class="tab-btn text-gray-500 bg-white border-2 border-ink px-4 py-2 shadow-[2px_2px_0_0_#0b0b0b] hover:text-ink transition-all whitespace-nowrap">What We Sponsor</button>
+            </div>
+
+            <!-- Panel 1: Sponsor us -->
+            <div data-tab-panel="sponsor-us">
+                <div class="mb-10">
+                    <h2 class="text-4xl sm:text-5xl font-black text-ink uppercase tracking-tighter leading-none">Sponsorship Tiers</h2>
+                    <p class="text-ink font-mono mt-4 max-w-2xl">Per-event packages for our meetups and events. Pick a tier that fits your goals.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <!-- Basic -->
+                    <div class="card flex flex-col h-full">
+                        <p class="font-mono text-[10px] font-bold uppercase text-gray-500 mb-2">Tier 01</p>
+                        <h3 class="text-2xl font-black uppercase mb-2">Basic</h3>
+                        <p class="mb-6"><span class="text-4xl font-black">&#8377;2,000</span><span class="font-mono text-sm text-gray-500"> / event</span></p>
+                        <ul class="font-mono text-xs text-ink space-y-3 mb-8 flex-1">
+                            <li class="flex gap-2"><span class="text-cyan font-black">></span> Placement of your logo on our main and agenda posters</li>
+                            <li class="flex gap-2"><span class="text-cyan font-black">></span> Space for 2 standees in the session room</li>
+                        </ul>
+                        <a href="#contact" data-tier="Basic" class="btn-secondary text-center text-xs block w-full js-tier-cta">Choose Basic</a>
+                    </div>
+
+                    <!-- Promotional -->
+                    <div class="card flex flex-col h-full border-4">
+                        <p class="font-mono text-[10px] font-bold uppercase text-gray-500 mb-2">Tier 02</p>
+                        <h3 class="text-2xl font-black uppercase mb-2">Promotional</h3>
+                        <p class="mb-6"><span class="text-4xl font-black">&#8377;5,000</span><span class="font-mono text-sm text-gray-500"> / event</span></p>
+                        <ul class="font-mono text-xs text-ink space-y-3 mb-8 flex-1">
+                            <li class="flex gap-2"><span class="text-cyan font-black">></span> All benefits of the Basic Tier</li>
+                            <li class="flex gap-2"><span class="text-cyan font-black">></span> Dedicated 15-minute speaking slot during the event to promote your products, services, or initiatives</li>
+                        </ul>
+                        <a href="#contact" data-tier="Promotional" class="btn-primary text-center text-xs block w-full js-tier-cta">Choose Promotional</a>
+                    </div>
+
+                    <!-- Premium Partner -->
+                    <div class="card flex flex-col h-full bg-cyan">
+                        <p class="font-mono text-[10px] font-bold uppercase text-ink/70 mb-2">Tier 03</p>
+                        <h3 class="text-2xl font-black uppercase mb-2">Premium Partner</h3>
+                        <p class="mb-6"><span class="text-4xl font-black">&#8377;10,000</span><span class="font-mono text-sm text-ink/70"> / event</span></p>
+                        <ul class="font-mono text-xs text-ink space-y-3 mb-8 flex-1">
+                            <li class="flex gap-2"><span class="font-black">></span><span>Dedicated session themed around a topic of your choice <span class="opacity-70">(subject to speaker availability)</span></span></li>
+                            <li class="flex gap-2"><span class="font-black">></span> Full rights to all event videos and images for your own marketing campaigns</li>
+                        </ul>
+                        <a href="#contact" data-tier="Premium Partner" class="btn-secondary text-center text-xs block w-full js-tier-cta">Choose Premium Partner</a>
+                    </div>
+                </div>
+
+                <!-- Collaborative event details -->
+                <div class="card bg-ink text-white border-cyan">
+                    <h3 class="text-2xl font-black uppercase mb-6 border-b-2 border-gray-700 pb-3 text-cyan">Important Details For Collaborative Events</h3>
+                    <ul class="font-mono text-sm text-gray-200 space-y-4">
+                        <li class="flex gap-3"><span class="text-cyan font-black">01</span><span>An additional <strong class="text-white">&#8377;500</strong> is applied per event across all tiers.</span></li>
+                        <li class="flex gap-3"><span class="text-cyan font-black">02</span><span>Single-event sponsorships are not available at this rate; a <strong class="text-white">minimum commitment of 3 event sponsorships</strong> is required.</span></li>
+                        <li class="flex gap-3"><span class="text-cyan font-black">03</span><span>The maximum and minimum number of events available for sponsorship will be determined by the <strong class="text-white">Haxnation Mumbai core team</strong>.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Panel 2: What we sponsor -->
+            <div data-tab-panel="we-sponsor" class="hidden">
+                <div class="mb-10">
+                    <h2 class="text-4xl sm:text-5xl font-black text-ink uppercase tracking-tighter leading-none">College CTF Sponsorship</h2>
+                    <p class="text-ink font-mono mt-4 max-w-3xl">We sponsor college events &mdash; with a catch. Haxnation sponsors the <strong>creation of CTF challenges</strong> for CTF events, and using the Haxnation CTF platform is compulsory and chargeable.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="card flex flex-col h-full">
+                        <p class="font-mono text-[10px] font-bold uppercase text-gray-500 mb-2">What We Provide</p>
+                        <h3 class="text-2xl font-black uppercase mb-4">CTF Challenge Creation &mdash; Sponsored</h3>
+                        <ul class="font-mono text-xs text-ink space-y-3 flex-1">
+                            <li class="flex gap-2"><span class="text-cyan font-black">></span> Haxnation sponsors the design and authoring of CTF challenges for your event</li>
+                            <li class="flex gap-2"><span class="text-cyan font-black">></span><span>Applies to <strong>CTF events only</strong> &mdash; we sponsor the CTF challenge making</span></li>
+                            <li class="flex gap-2"><span class="text-cyan font-black">></span> Challenges built for your audience's level and event format</li>
+                        </ul>
+                    </div>
+                    <div class="card flex flex-col h-full bg-cyan">
+                        <p class="font-mono text-[10px] font-bold uppercase text-ink/70 mb-2">The Catch</p>
+                        <h3 class="text-2xl font-black uppercase mb-4">Haxnation Platform &mdash; Compulsory &amp; Chargeable</h3>
+                        <ul class="font-mono text-xs text-ink space-y-3 flex-1">
+                            <li class="flex gap-2"><span class="font-black">></span><span>The event must run on the <strong>Haxnation CTF platform</strong></span></li>
+                            <li class="flex gap-2"><span class="font-black">></span><span>Platform usage is <strong>chargeable</strong> &mdash; it is compulsory for sponsored CTFs</span></li>
+                            <li class="flex gap-2"><span class="font-black">></span> We sponsor the challenge making, not the platform fee</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <h3 class="text-2xl font-black uppercase mb-6">How It Works</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="card">
+                            <p class="font-mono text-4xl font-black text-cyan mb-3">01</p>
+                            <h4 class="text-lg font-black uppercase mb-2">Reach Out</h4>
+                            <p class="font-mono text-xs">Send us your college name, event details, dates and expected participants.</p>
+                        </div>
+                        <div class="card">
+                            <p class="font-mono text-4xl font-black text-cyan mb-3">02</p>
+                            <h4 class="text-lg font-black uppercase mb-2">Confirm Eligibility</h4>
+                            <p class="font-mono text-xs">We check that the event is a CTF event and fits our sponsorship scope.</p>
+                        </div>
+                        <div class="card">
+                            <p class="font-mono text-4xl font-black text-cyan mb-3">03</p>
+                            <h4 class="text-lg font-black uppercase mb-2">We Build the CTF</h4>
+                            <p class="font-mono text-xs">Haxnation sponsors and creates the CTF challenges for your event.</p>
+                        </div>
+                        <div class="card">
+                            <p class="font-mono text-4xl font-black text-cyan mb-3">04</p>
+                            <h4 class="text-lg font-black uppercase mb-2">Run on Haxnation</h4>
+                            <p class="font-mono text-xs">Your CTF runs on the Haxnation platform (chargeable) with our support.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="btn-primary text-center js-college-cta">Apply for College CTF Sponsorship</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why sponsor -->
+    <section class="py-20 relative z-10 border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-4xl sm:text-6xl font-black text-ink uppercase tracking-tighter leading-none">Why Sponsor Haxnation</h2>
+                <p class="text-ink font-mono mt-4 max-w-2xl">Put your brand in front of students, professionals and practitioners who are actively building security skills.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card">
+                    <p class="font-mono text-4xl font-black text-cyan mb-3">01</p>
+                    <h3 class="text-lg font-black uppercase mb-2">Engaged Audience</h3>
+                    <p class="font-mono text-xs">Cybersecurity students, developers and professionals attending hands-on sessions and CTFs.</p>
+                </div>
+                <div class="card">
+                    <p class="font-mono text-4xl font-black text-cyan mb-3">02</p>
+                    <h3 class="text-lg font-black uppercase mb-2">Brand Visibility</h3>
+                    <p class="font-mono text-xs">Your logo on posters, standees in the session room, and rights to event media at the Premium tier.</p>
+                </div>
+                <div class="card">
+                    <p class="font-mono text-4xl font-black text-cyan mb-3">03</p>
+                    <h3 class="text-lg font-black uppercase mb-2">Direct Access</h3>
+                    <p class="font-mono text-xs">Speak directly to the room with a 15-minute slot or a full dedicated session on your topic.</p>
+                </div>
+                <div class="card">
+                    <p class="font-mono text-4xl font-black text-cyan mb-3">04</p>
+                    <h3 class="text-lg font-black uppercase mb-2">Community Impact</h3>
+                    <p class="font-mono text-xs">Support open-source challenges and grassroots cybersecurity learning in Mumbai and beyond.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 relative z-10 bg-canvas border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <h2 class="text-4xl sm:text-5xl font-black text-ink uppercase tracking-tighter leading-none mb-4">Sponsorship FAQ</h2>
+                    <p class="text-ink font-mono text-sm">Still unsure which option fits? <a href="#contact" class="underline hover:text-cyan">Send us a message</a>.</p>
+                </div>
+                <div class="md:col-span-2 space-y-4">
+                    <details class="card bg-white" open>
+                        <summary class="font-black uppercase cursor-pointer">Can we sponsor a single event?</summary>
+                        <p class="font-mono text-xs mt-3">For collaborative events, single-event sponsorships are not available at these rates &mdash; a minimum commitment of 3 event sponsorships is required. The minimum and maximum number of events available is decided by the Haxnation Mumbai core team.</p>
+                    </details>
+                    <details class="card bg-white">
+                        <summary class="font-black uppercase cursor-pointer">What is the extra charge for collaborative events?</summary>
+                        <p class="font-mono text-xs mt-3">An additional &#8377;500 per event applies across all tiers for collaborative events.</p>
+                    </details>
+                    <details class="card bg-white">
+                        <summary class="font-black uppercase cursor-pointer">Does Haxnation sponsor our college event?</summary>
+                        <p class="font-mono text-xs mt-3">We sponsor CTF challenge creation for college CTF events, on one condition: the event must run on the Haxnation CTF platform, which is compulsory and chargeable. We do not sponsor non-CTF events.</p>
+                    </details>
+                    <details class="card bg-white">
+                        <summary class="font-black uppercase cursor-pointer">How do we start?</summary>
+                        <p class="font-mono text-xs mt-3">Use the form below or email <a href="mailto:corphaxnation@gmail.com" class="underline hover:text-cyan">corphaxnation@gmail.com</a> with the tier or college CTF details. Our team will take it from there.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 relative z-10 bg-canvas border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-4xl sm:text-6xl font-black text-ink uppercase tracking-tighter leading-none">Sponsorship Enquiry</h2>
+                <p class="text-ink font-mono mt-4">Tell us whether you want to sponsor us or want Haxnation to sponsor your college CTF.</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-12">
+                <div class="card bg-white h-fit md:col-span-2">
+                    <h3 class="text-2xl font-black text-ink uppercase mb-6 border-b-4 border-ink pb-2">Contact Info</h3>
+                    <div class="space-y-6 font-mono text-sm font-bold">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-cyan border-2 border-ink flex items-center justify-center mr-4 shadow-[2px_2px_0_0_#0b0b0b] shrink-0">
+                                <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <span class="text-ink">corphaxnation@gmail.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-cyan border-2 border-ink flex items-center justify-center mr-4 shadow-[2px_2px_0_0_#0b0b0b] shrink-0">
+                                <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <span class="text-ink">9820509421</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-cyan border-2 border-ink flex items-center justify-center mr-4 shadow-[2px_2px_0_0_#0b0b0b] shrink-0">
+                                <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <span class="text-ink">Mumbai, Maharashtra - 400071</span>
+                        </div>
+                        <div class="pt-2 border-t-2 border-ink">
+                            <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-1">Mumbai Chapter</p>
+                            <p class="text-ink">haxnation.mumbai@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <form class="card bg-white space-y-4" data-contact-form data-recipient="corphaxnation@gmail.com">
+                        <div>
+                            <label class="label" for="name">Name</label>
+                            <input type="text" placeholder="John Doe" class="input" id="name" name="name" required>
+                        </div>
+                        <div>
+                            <label class="label" for="email">Email Address</label>
+                            <input type="email" placeholder="john@example.com" class="input" id="email" name="email" required>
+                        </div>
+                        <div>
+                            <label class="label" for="subject">Subject</label>
+                            <input type="text" value="Sponsorship Inquiry" placeholder="Sponsorship Inquiry" class="input" id="subject" name="subject" required>
+                        </div>
+                        <div>
+                            <label class="label" for="message">Message</label>
+                            <textarea placeholder="Tell us which tier you are interested in (or your college, event and CTF details)..." rows="5" id="message" name="message" class="input resize-none" required></textarea>
+                        </div>
+                        <p data-form-status class="hidden font-mono text-xs bg-cyan border-2 border-ink p-3"></p>
+                        <button type="submit" class="btn-primary w-full mt-4">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-white py-16 relative z-10 border-t-8 border-cyan">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12 border-b-2 border-gray-800 pb-12">
+                <div class="md:col-span-2">
+                    <h3 class="text-3xl font-black uppercase mb-4 text-cyan">Haxnation</h3>
+                    <p class="text-gray-400 font-mono text-sm mb-6 max-w-md">
+                        Where Hackers Thrive - We are committed to offering exceptional cybersecurity education and services at the most competitive rates.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="mailto:corphaxnation@gmail.com" aria-label="Email" class="w-10 h-10 bg-white text-ink border-2 border-white flex items-center justify-center hover:bg-cyan hover:border-cyan hover:shadow-[2px_2px_0_0_#ffffff] transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </a>
+                        <a href="https://www.instagram.com/haxnation" aria-label="Instagram" class="w-10 h-10 bg-white text-ink border-2 border-white flex items-center justify-center hover:bg-cyan hover:border-cyan hover:shadow-[2px_2px_0_0_#ffffff] transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.358-.2 6.78-2.618 6.98-6.98.058-1.281.072-1.689.072-4.948 0-3.259-.014-3.667-.072-4.947-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073z"></path><path d="M12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        </a>
+                        <a href="https://linkedin.com/company/haxnation" aria-label="LinkedIn" class="w-10 h-10 bg-white text-ink border-2 border-white flex items-center justify-center hover:bg-cyan hover:border-cyan hover:shadow-[2px_2px_0_0_#ffffff] transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-black uppercase tracking-widest mb-4">Quick Links</h4>
+                    <ul class="space-y-2 font-mono text-sm">
+                        <li><a href="/services/" class="text-gray-400 hover:text-cyan transition-colors">> Services</a></li>
+                        <li><a href="/community/" class="text-gray-400 hover:text-cyan transition-colors">> Community</a></li>
+                        <li><a href="/sponsor/" class="text-gray-400 hover:text-cyan transition-colors">> Sponsorship</a></li>
+                        <li><a href="/#products" class="text-gray-400 hover:text-cyan transition-colors">> Products</a></li>
+                        <li><a href="/#about" class="text-gray-400 hover:text-cyan transition-colors">> About</a></li>
+                        <li><a href="/#contact" class="text-gray-400 hover:text-cyan transition-colors">> Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-black uppercase tracking-widest mb-4">Resources</h4>
+                    <ul class="space-y-2 font-mono text-sm">
+                        <li><a href="/mumbai-chapter/" class="text-gray-400 hover:text-cyan transition-colors">> Mumbai Chapter</a></li>
+                        <li><a href="https://jobs.haxnation.org/" class="text-gray-400 hover:text-cyan transition-colors">> Haxnation Jobs</a></li>
+                        <li><a href="https://ctf.haxnation.org/" class="text-gray-400 hover:text-cyan transition-colors">> CTF Platform</a></li>
+                        <li><a href="https://github.com/A-Y-U-S-H-Y-A/project-haxnation" class="text-gray-400 hover:text-cyan transition-colors">> Open Source Repo</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <p class="text-gray-400 font-mono text-xs">
+                        SYS.DATE: 2026 // HAXNATION. ALL RIGHTS RESERVED.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6 font-mono text-xs">
+                    <a href="/privacy-policy.html" class="text-gray-400 hover:text-cyan transition-colors">Privacy Policy</a>
+                    <a href="/terms-and-conditions.html" class="text-gray-400 hover:text-cyan transition-colors">Terms &amp; Conditions</a>
+                    <a href="/refund-policy.html" class="text-gray-400 hover:text-cyan transition-colors">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/site.js"></script>
+    <script>
+        // Pre-fill the enquiry subject depending on the tier / college CTA clicked.
+        document.querySelectorAll('.js-tier-cta').forEach(function (link) {
+            link.addEventListener('click', function () {
+                var subject = document.getElementById('subject');
+                if (subject) subject.value = 'Sponsorship Inquiry: ' + link.getAttribute('data-tier') + ' Tier';
+            });
+        });
+        document.querySelectorAll('.js-college-cta').forEach(function (link) {
+            link.addEventListener('click', function () {
+                var subject = document.getElementById('subject');
+                if (subject) subject.value = 'College CTF Sponsorship Application';
+                if (link.getAttribute('href') === '#contact') {
+                    var message = document.getElementById('message');
+                    if (message && !message.value) {
+                        message.value = 'College / University: \nEvent name: \nEvent dates: \nExpected participants: \n';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
