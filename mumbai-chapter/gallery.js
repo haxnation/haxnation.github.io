@@ -38,7 +38,7 @@
             <button type="button" aria-label="Next photo"
                 class="hax-gallery-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] font-black text-lg leading-none hover:bg-cyan">&#8250;</button>` : '';
 
-        return `<div class="hax-gallery" data-slides='${encoded}' data-index="0">
+        return `<div class="hax-gallery relative" data-slides='${encoded}' data-index="0">
             <img src="${slides[0]}" alt="Event photos"
                 class="hax-gallery-image w-full aspect-square object-cover filter grayscale hover:grayscale-0 transition-all duration-300">
             ${nav}
