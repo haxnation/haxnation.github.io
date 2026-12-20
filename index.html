@@ -389,7 +389,7 @@
                 </a>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8" id="blog-posts">
+            <div class="grid md:grid-cols-3 gap-8 hidden sm:grid" id="blog-posts">
                 <!-- Posts loaded via JS from /blog/feed.json -->
                 <div class="card flex flex-col h-full bg-white animate-pulse">
                     <div class="aspect-video bg-gray-200 mb-4"></div>
@@ -408,6 +408,24 @@
                     <div class="h-6 bg-gray-200 rounded mb-2 w-3/4"></div>
                     <div class="h-4 bg-gray-200 rounded mb-2 w-1/2"></div>
                     <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+                </div>
+            </div>
+
+            <!-- Mobile: Blog slideshow -->
+            <div id="blog-posts-slideshow" class="block sm:hidden">
+                <div class="relative overflow-hidden">
+                    <div id="blog-posts-slides" class="flex transition-transform duration-500 ease-in-out">
+                        <!-- Slides populated by JS -->
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button id="blog-posts-prev" type="button" aria-label="Previous post"
+                        class="w-8 h-8 flex items-center justify-center bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] font-black text-lg leading-none hover:bg-cyan">&#8249;</button>
+                    <div class="flex items-center gap-2" id="blog-posts-dots">
+                        <!-- Dots populated by JS -->
+                    </div>
+                    <button id="blog-posts-next" type="button" aria-label="Next post"
+                        class="w-8 h-8 flex items-center justify-center bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] font-black text-lg leading-none hover:bg-cyan">&#8250;</button>
                 </div>
             </div>
         </div>
@@ -587,10 +605,85 @@
             });
         });
 
+        // Shared mobile slideshow controller: manual controls + 5s autoplay
+        function setupSlideshow(opts) {
+            const { slides, dots, prev, next, count } = opts;
+            const AUTOPLAY_MS = 5000;
+            let current = 0;
+            let timer = null;
+
+            const paint = () => {
+                slides.style.transform = `translateX(-${current * 100}%)`;
+                [...dots.children].forEach((dot, i) => {
+                    dot.className = i === current
+                        ? 'w-2 h-2 rounded-full bg-ink transition-colors'
+                        : 'w-2 h-2 rounded-full bg-gray-400 transition-colors';
+                });
+            };
+            const goTo = (index) => {
+                current = (index + count) % count;
+                paint();
+            };
+            const restart = () => {
+                if (timer) clearInterval(timer);
+                if (count > 1) timer = setInterval(() => goTo(current + 1), AUTOPLAY_MS);
+            };
+            const move = (delta) => {
+                goTo(current + delta);
+                restart();
+            };
+
+            prev?.addEventListener('click', () => move(-1));
+            next?.addEventListener('click', () => move(1));
+            dots.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-slide]');
+                if (!btn) return;
+                goTo(Number(btn.dataset.slide));
+                restart();
+            });
+
+            goTo(0);
+            restart();
+        }
+
         // 2. Fetch latest blog posts from /blog/feed.json
         document.addEventListener('DOMContentLoaded', async () => {
             const container = document.getElementById('blog-posts');
+            const slidesContainer = document.getElementById('blog-posts-slides');
+            const dotsContainer = document.getElementById('blog-posts-dots');
             if (!container) return;
+
+            const postCard = (post) => {
+                const date = new Date(post.date_modified || Date.now());
+                const formattedDate = date.toLocaleDateString('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                });
+                const authorName = post.author?.name || 'Haxnation Team';
+                const authorUrl = post.author?.url || '/blog/authors/';
+                const tags = post.tags?.slice(0, 2).map(t =>
+                    `<span class="px-2 py-1 bg-white text-ink font-mono text-[10px] font-bold border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] uppercase">${t}</span>`
+                ).join('') || '';
+
+                return `
+                    <article class="card flex flex-col h-full group">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            ${tags}
+                        </div>
+                        <h3 class="text-xl font-black text-ink uppercase mb-2 leading-tight group-hover:text-cyan transition-colors">
+                            <a href="${post.url}">${post.title}</a>
+                        </h3>
+                        <p class="text-ink font-mono text-xs mb-3 flex items-center gap-2">
+                            <span>${formattedDate}</span>
+                        </p>
+                        <p class="text-ink font-mono text-xs text-gray-600 mb-4">
+                            By <a href="${authorUrl}" class="hover:text-cyan transition-colors underline">${authorName}</a>
+                        </p>
+                        <a href="${post.url}" class="btn-secondary text-center mt-auto w-full block">
+                            Read Article
+                        </a>
+                    </article>
+                `;
+            };
 
             try {
                 const res = await fetch('/blog/feed.json', { cache: 'no-store' });
@@ -601,45 +694,37 @@
                     .sort((a, b) => new Date(b.date_modified || b.date_published || 0) - new Date(a.date_modified || a.date_published || 0))
                     .slice(0, 3);
 
-                container.innerHTML = posts.map(post => {
-                    const date = new Date(post.date_modified || Date.now());
-                    const formattedDate = date.toLocaleDateString('en-US', {
-                        month: 'short', day: 'numeric', year: 'numeric'
-                    });
-                    const authorName = post.author?.name || 'Haxnation Team';
-                    const authorUrl = post.author?.url || '/blog/authors/';
-                    const tags = post.tags?.slice(0, 2).map(t =>
-                        `<span class="px-2 py-1 bg-white text-ink font-mono text-[10px] font-bold border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] uppercase">${t}</span>`
-                    ).join('') || '';
+                container.innerHTML = posts.map(postCard).join('');
 
-                    return `
-                        <article class="card flex flex-col h-full group">
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                ${tags}
-                            </div>
-                            <h3 class="text-xl font-black text-ink uppercase mb-2 leading-tight group-hover:text-cyan transition-colors">
-                                <a href="${post.url}">${post.title}</a>
-                            </h3>
-                            <p class="text-ink font-mono text-xs mb-3 flex items-center gap-2">
-                                <span>${formattedDate}</span>
-                            </p>
-                            <p class="text-ink font-mono text-xs text-gray-600 mb-4">
-                                By <a href="${authorUrl}" class="hover:text-cyan transition-colors underline">${authorName}</a>
-                            </p>
-                            <a href="${post.url}" class="btn-secondary text-center mt-auto w-full block">
-                                Read Article
-                            </a>
-                        </article>
-                    `;
-                }).join('');
+                if (slidesContainer && posts.length > 0) {
+                    slidesContainer.innerHTML = posts.map(post => `
+                        <div class="w-full shrink-0 flex-none" style="flex: 0 0 100%; max-width: 100%;">
+                            ${postCard(post)}
+                        </div>
+                    `).join('');
+
+                    dotsContainer.innerHTML = posts.map((_, i) => `
+                        <button type="button" data-slide="${i}" aria-label="Go to post ${i + 1}" class="w-2 h-2 rounded-full ${i === 0 ? 'bg-ink' : 'bg-gray-400'} transition-colors"></button>
+                    `).join('');
+
+                    setupSlideshow({
+                        slides: slidesContainer,
+                        dots: dotsContainer,
+                        prev: document.getElementById('blog-posts-prev'),
+                        next: document.getElementById('blog-posts-next'),
+                        count: posts.length
+                    });
+                }
             } catch (e) {
                 console.warn('Blog feed load failed:', e);
-                container.innerHTML = `
-                    <div class="col-span-3 card text-center py-12">
+                const errorHtml = `
+                    <div class="card text-center py-12">
                         <p class="text-ink font-mono mb-4">Unable to load latest posts</p>
                         <a href="/blog/" class="btn-primary inline-block">Visit Blog</a>
                     </div>
                 `;
+                container.innerHTML = `<div class="col-span-3">${errorHtml}</div>`;
+                if (slidesContainer) slidesContainer.innerHTML = `<div class="w-full shrink-0 flex-none">${errorHtml}</div>`;
             }
         });
 
@@ -700,20 +785,16 @@
 
                     // Dots
                     dotsContainer.innerHTML = latest.map((_, i) => `
-                        <button class="w-2 h-2 rounded-full ${i === 0 ? 'bg-ink' : 'bg-gray-400'} transition-colors" onclick="goToSlide(${i})"></button>
+                        <button type="button" data-slide="${i}" aria-label="Go to event ${i + 1}" class="w-2 h-2 rounded-full ${i === 0 ? 'bg-ink' : 'bg-gray-400'} transition-colors"></button>
                     `).join('');
 
-                    let currentSlide = 0;
-                    window.goToSlide = (index) => {
-                        currentSlide = index;
-                        slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
-                        [...dotsContainer.children].forEach((dot, i) => {
-                            dot.className = i === currentSlide ? 'w-2 h-2 rounded-full bg-ink transition-colors' : 'w-2 h-2 rounded-full bg-gray-400 transition-colors';
-                        });
-                    };
-                    const moveSlide = (delta) => window.goToSlide((currentSlide + delta + latest.length) % latest.length);
-                    document.getElementById('community-events-prev')?.addEventListener('click', () => moveSlide(-1));
-                    document.getElementById('community-events-next')?.addEventListener('click', () => moveSlide(1));
+                    setupSlideshow({
+                        slides: slidesContainer,
+                        dots: dotsContainer,
+                        prev: document.getElementById('community-events-prev'),
+                        next: document.getElementById('community-events-next'),
+                        count: latest.length
+                    });
                 }
             } catch (e) {
                 console.warn('Chapter events load failed:', e);
