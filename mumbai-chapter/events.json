@@ -1,5 +1,18 @@
 [
   {
+    "id": "evt-gTKXXXD8k0RAIFS",
+    "title": "Haxnation Mumbai - June Meet Up",
+    "date": "12 June 2027",
+    "time": "10:30 AM - 03:30 PM",
+    "location": "TBD",
+    "description": "",
+    "image": "https://images.lumacdn.com/uploads/6a/3cfaeab1-4a65-44ff-8ccf-f1f517bb7b01.png",
+    "raw_date": "2027-06-12T05:00:00.000Z",
+    "luma_url": "https://luma.com/577y1qve",
+    "blog": "",
+    "youtube": ""
+  },
+  {
     "id": "evt-7Fi2bTWAh8pV0rE",
     "title": "Haxnation Mumbai - May Meet Up",
     "date": "22 May 2027",
@@ -68,11 +81,11 @@
     "id": "evt-M91oqbBErq06GhT",
     "title": "☕ Chai Pe Charcha – Haxnation Mumbai Year-End Meet & Greet!",
     "date": "19 December 2026",
-    "time": "10:30 AM - 02:00 PM",
-    "location": "TBA",
+    "time": "11:00 AM - 02:30 PM",
+    "location": "Mumbai",
     "description": "",
-    "image": "https://images.lumacdn.com/uploads/6a/3cfaeab1-4a65-44ff-8ccf-f1f517bb7b01.png",
-    "raw_date": "2026-12-19T05:00:00.000Z",
+    "image": "https://images.lumacdn.com/uploads/jt/127a399f-a76c-4474-9faa-371cf1963d33.jpg",
+    "raw_date": "2026-12-19T05:30:00.000Z",
     "luma_url": "https://luma.com/9im7bezd",
     "blog": "",
     "youtube": ""
