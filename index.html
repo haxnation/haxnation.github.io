@@ -361,9 +361,15 @@
                     <div id="community-events-slides" class="flex transition-transform duration-500 ease-in-out">
                         <!-- Slides populated by JS -->
                     </div>
-                    <div class="flex justify-center gap-2 mt-4" id="community-events-dots">
+                </div>
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button id="community-events-prev" type="button" aria-label="Previous event"
+                        class="w-8 h-8 flex items-center justify-center bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] font-black text-lg leading-none hover:bg-cyan">&#8249;</button>
+                    <div class="flex items-center gap-2" id="community-events-dots">
                         <!-- Dots populated by JS -->
                     </div>
+                    <button id="community-events-next" type="button" aria-label="Next event"
+                        class="w-8 h-8 flex items-center justify-center bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b] font-black text-lg leading-none hover:bg-cyan">&#8250;</button>
                 </div>
             </div>
         </div>
@@ -708,6 +714,9 @@
                             dot.className = i === currentSlide ? 'w-2 h-2 rounded-full bg-ink transition-colors' : 'w-2 h-2 rounded-full bg-gray-400 transition-colors';
                         });
                     };
+                    const moveSlide = (delta) => window.goToSlide((currentSlide + delta + latest.length) % latest.length);
+                    document.getElementById('community-events-prev')?.addEventListener('click', () => moveSlide(-1));
+                    document.getElementById('community-events-next')?.addEventListener('click', () => moveSlide(1));
                 }
             } catch (e) {
                 console.warn('Chapter events load failed:', e);
