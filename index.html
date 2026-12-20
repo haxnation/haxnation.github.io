@@ -332,7 +332,6 @@
                 </div>
                 <div class="flex flex-wrap gap-3">
                     <a href="/community/" class="btn-secondary text-center">Explore Community</a>
-                    <a href="/mumbai-chapter/" class="btn-secondary text-center">Mumbai Chapter</a>
                 </div>
             </div>
 
@@ -641,6 +640,7 @@
                 await HaxGallery.ready();
 
                 const latest = [...events]
+                    .filter(event => new Date(event.raw_date || event.date) <= new Date())
                     .sort((a, b) => new Date(b.raw_date || b.date) - new Date(a.raw_date || a.date))
                     .slice(0, 3);
 
