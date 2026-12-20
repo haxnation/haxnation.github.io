@@ -648,14 +648,16 @@
 
     <!-- Upcoming Event Modal -->
     <div id="event-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden bg-ink/80 backdrop-blur-sm p-4">
-        <div class="card max-w-lg w-full bg-canvas relative animate-fade-in border-4 border-cyan">
-            <button id="close-modal-btn" class="absolute top-2 right-2 text-ink hover:text-danger p-2 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">
+        <div class="relative w-full max-w-lg max-h-[calc(100dvh-2rem)]">
+            <button id="close-modal-btn" class="absolute -top-3 -right-3 z-10 text-ink hover:text-danger p-2 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
-            <div class="text-center mb-4">
-                <span class="bg-cyan text-ink font-mono text-[10px] font-bold px-2 py-1 border-2 border-ink uppercase shadow-[2px_2px_0_0_#0b0b0b]">Next Event!</span>
+            <div class="card w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain bg-canvas animate-fade-in border-4 border-cyan">
+                <div class="text-center mb-4">
+                    <span class="bg-cyan text-ink font-mono text-[10px] font-bold px-2 py-1 border-2 border-ink uppercase shadow-[2px_2px_0_0_#0b0b0b]">Next Event!</span>
+                </div>
+                <div id="modal-content"></div>
             </div>
-            <div id="modal-content"></div>
         </div>
     </div>
 
