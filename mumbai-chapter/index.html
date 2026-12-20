@@ -135,6 +135,41 @@
             transform: scale(1.1);
             color: #0b0b0b;
         }
+
+        /* Event modal: compact layout so the CTA stays visible without scrolling */
+        #event-modal #modal-content > .card {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        #event-modal #modal-content > .card img {
+            max-height: 34vh;
+            object-fit: cover;
+        }
+
+        @media (min-width: 640px) {
+            #event-modal #modal-content > .card {
+                grid-template-columns: 220px minmax(0, 1fr);
+                column-gap: 1.25rem;
+                align-content: start;
+            }
+
+            #event-modal #modal-content > .card > div:first-child {
+                grid-row: 1 / span 4;
+                margin-bottom: 0;
+                align-self: start;
+            }
+
+            #event-modal #modal-content > .card > div:first-child img {
+                max-height: none;
+            }
+
+            #event-modal #modal-content > .card > h3,
+            #event-modal #modal-content > .card > p,
+            #event-modal #modal-content > .card > div:last-child {
+                grid-column: 2;
+            }
+        }
     </style>
 </head>
 
