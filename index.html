@@ -560,11 +560,13 @@
             if (!container) return;
 
             try {
-                const res = await fetch('/blog/feed.json');
+                const res = await fetch('/blog/feed.json', { cache: 'no-store' });
                 if (!res.ok) throw new Error('Feed not found');
                 const data = await res.json();
 
-                const posts = (data.items || []).slice(0, 3);
+                const posts = (data.items || [])
+                    .sort((a, b) => new Date(b.date_modified || b.date_published || 0) - new Date(a.date_modified || a.date_published || 0))
+                    .slice(0, 3);
 
                 container.innerHTML = posts.map(post => {
                     const date = new Date(post.date_modified || Date.now());
