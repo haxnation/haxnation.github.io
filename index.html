@@ -281,14 +281,14 @@
                     </div>
                     <h3 class="text-2xl font-black uppercase mb-3">Haxnation Jobs</h3>
                     <p class="text-ink font-mono text-sm mb-6 flex-1">
-                        Connect with industry professionals for trusted referrals and land your next role through AI-powered matching.
+                        Companies submit a project brief and HaxNation delivers it with a vetted freelancer from our network. We stay your single point of contact and freelancer identities stay anonymous — no account needed to request a project.
                     </p>
                     <div class="flex flex-wrap gap-2 mb-6 font-mono text-[10px] font-bold uppercase">
-                        <span class="px-2 py-1 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">Job Referrals</span>
-                        <span class="px-2 py-1 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">AI Matching</span>
-                        <span class="px-2 py-1 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">Career Growth</span>
+                        <span class="px-2 py-1 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">Project Briefs</span>
+                        <span class="px-2 py-1 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">Vetted Freelancers</span>
+                        <span class="px-2 py-1 bg-white border-2 border-ink shadow-[2px_2px_0_0_#0b0b0b]">Anonymous Delivery</span>
                     </div>
-                    <a href="https://jobs.haxnation.org/" target="_blank" rel="noopener noreferrer" class="btn-primary text-center text-xs block w-full">Find Jobs &amp; Referrals &nearr;</a>
+                    <a href="https://jobs.haxnation.org/" target="_blank" rel="noopener noreferrer" class="btn-primary text-center text-xs block w-full">Hire a Freelancer &nearr;</a>
                 </div>
 
                 <!-- Haxnation Events -->
@@ -309,6 +309,93 @@
                     </div>
                     <a href="https://events.haxnation.org/" target="_blank" rel="noopener noreferrer" class="btn-primary text-center text-xs block w-full">Open Events Platform &nearr;</a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hire a Freelancer / Project Request -->
+    <section id="hire" class="py-20 relative z-10 border-b-2 border-ink bg-canvas">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest mb-2 bg-cyan text-ink border-2 border-ink px-3 py-1 inline-block shadow-[2px_2px_0_0_#0b0b0b]">For Companies</p>
+                <h2 class="text-4xl sm:text-6xl font-black text-ink uppercase tracking-tighter leading-none mb-6">Hire a Freelancer</h2>
+                <p class="text-ink font-mono text-sm mb-8 max-w-2xl">
+                    Need something built? Submit a project brief and HaxNation delivers it with a vetted freelancer from our network. We stay your single point of contact and freelancer identities stay anonymous. No account required — we reply using the contact details you provide.
+                </p>
+            </div>
+
+            <div class="max-w-2xl">
+                <div id="hire-success" class="hidden card">
+                    <p class="font-mono text-[10px] uppercase tracking-widest font-bold mb-2">[ REQUEST RECEIVED ]</p>
+                    <h2 class="text-3xl font-black uppercase tracking-tight mb-3">Thanks — we'll be in touch</h2>
+                    <p id="hire-success-text" class="text-sm text-neutral-700 mb-6"></p>
+                    <a href="/" class="btn-primary">Back to Home</a>
+                </div>
+
+                <form id="project-request-form" class="card" novalidate>
+                    <p class="font-mono text-[10px] uppercase tracking-widest font-bold text-ink mb-4">[ PROJECT BRIEF ]</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="label" for="hire-company">Company *</label>
+                            <input id="hire-company" name="company" type="text" required maxlength="120" class="input" placeholder="Acme Corp">
+                        </div>
+                        <div>
+                            <label class="label" for="hire-contact-name">Your name *</label>
+                            <input id="hire-contact-name" name="contactName" type="text" required maxlength="120" class="input" placeholder="Jane Doe">
+                        </div>
+                        <div>
+                            <label class="label" for="hire-email">Work email *</label>
+                            <input id="hire-email" name="contactEmail" type="email" required maxlength="254" class="input" placeholder="jane@acme.com">
+                        </div>
+                        <div>
+                            <label class="label" for="hire-phone">Phone (optional)</label>
+                            <input id="hire-phone" name="contactPhone" type="tel" maxlength="40" class="input" placeholder="+91 ...">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="label" for="hire-title">Project title *</label>
+                        <input id="hire-title" name="title" type="text" required maxlength="160" class="input" placeholder="Web application penetration test">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="label" for="hire-description">Project description *</label>
+                        <textarea id="hire-description" name="description" rows="5" required maxlength="5000" class="input" placeholder="Scope, goals, constraints, and anything the team should know (at least 10 characters)."></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="label" for="hire-budget">Budget (optional)</label>
+                            <input id="hire-budget" name="budget" type="text" maxlength="80" class="input" placeholder="&#8377;50,000 or negotiable">
+                        </div>
+                        <div>
+                            <label class="label" for="hire-timeline">Timeline (optional)</label>
+                            <input id="hire-timeline" name="timeline" type="text" maxlength="80" class="input" placeholder="3 weeks, starting next month">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="label" for="hire-skills">Skills needed (optional, comma separated)</label>
+                        <input id="hire-skills" name="skills" type="text" class="input" placeholder="Web Security, Burp Suite, Python">
+                    </div>
+
+                    <!-- Honeypot: real users never see or fill this. -->
+                    <div class="hidden" aria-hidden="true">
+                        <label for="hire-website">Website</label>
+                        <input id="hire-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <p id="hire-error" class="hidden mb-4 border-2 border-ink bg-danger text-white font-mono text-xs font-bold uppercase tracking-widest px-4 py-3 shadow-[2px_2px_0_0_#0b0b0b]"></p>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="submit" class="btn-primary">[ Submit request ]</button>
+                        <a href="/" class="btn-secondary">Cancel</a>
+                    </div>
+                    <p class="mt-4 font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                        We only use these details to respond to your request.
+                    </p>
+                </form>
             </div>
         </div>
     </section>

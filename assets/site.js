@@ -114,6 +114,105 @@
     function init() {
         initTabs();
         initContactForms();
+        initProjectRequestForm();
+    }
+
+    /* Project request form: companies submit a brief to the jobs backend
+       (POST /api/projects). Works without an account; a hidden honeypot field
+       filters bots; x-amz-content-sha256 is sent so CloudFront -> Lambda
+       accepts the POST body. No credentials are needed for this endpoint. */
+    function initProjectRequestForm() {
+        var form = document.getElementById('project-request-form');
+        if (!form) return;
+
+        var endpoint = 'https://api.haxnation.org/jobs/api/projects';
+        var errorEl = document.getElementById('hire-error');
+        var successEl = document.getElementById('hire-success');
+        var successTextEl = document.getElementById('hire-success-text');
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var originalBtnText = submitBtn ? (submitBtn.textContent || '') : '';
+
+        function showError(msg) {
+            if (!errorEl) return;
+            errorEl.textContent = msg;
+            errorEl.classList.remove('hidden');
+        }
+        function hideError() {
+            if (!errorEl) return;
+            errorEl.classList.add('hidden');
+        }
+        function setSending(sending) {
+            if (!submitBtn) return;
+            submitBtn.disabled = sending;
+            submitBtn.textContent = sending ? 'Sending…' : originalBtnText;
+        }
+
+        async function sha256(text) {
+            if (typeof crypto === 'undefined' || !crypto.subtle) return '';
+            try {
+                var digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+                var arr = Array.from(new Uint8Array(digest));
+                return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+            } catch {
+                return '';
+            }
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            hideError();
+
+            var fd = new FormData(form);
+            var payload = {
+                company: String(fd.get('company') || '').trim(),
+                contactName: String(fd.get('contactName') || '').trim(),
+                contactEmail: String(fd.get('contactEmail') || '').trim(),
+                contactPhone: String(fd.get('contactPhone') || '').trim(),
+                title: String(fd.get('title') || '').trim(),
+                description: String(fd.get('description') || '').trim(),
+                budget: String(fd.get('budget') || '').trim(),
+                timeline: String(fd.get('timeline') || '').trim(),
+                skills: String(fd.get('skills') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+                website: String(fd.get('website') || ''),
+            };
+
+            if (!payload.company || !payload.contactName || !payload.contactEmail || !payload.title) {
+                showError('Please fill in all required fields.');
+                return;
+            }
+            if (payload.description.length < 10) {
+                showError('Please describe the project (at least 10 characters).');
+                return;
+            }
+
+            setSending(true);
+            (async function () {
+                try {
+                    var body = JSON.stringify(payload);
+                    var headers = { 'Content-Type': 'application/json' };
+                    var hash = await sha256(body);
+                    if (hash) headers['x-amz-content-sha256'] = hash;
+                    var res = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: headers,
+                        body: body,
+                    });
+                    var data = await res.json().catch(function () { return null; });
+                    if (!res.ok) {
+                        throw new Error(data && (data.message || data.error) || 'HTTP ' + res.status);
+                    }
+                    form.classList.add('hidden');
+                    if (successTextEl) successTextEl.textContent = (data && data.message) || 'Your request has been received and we will be in touch.';
+                    if (successEl) {
+                        successEl.classList.remove('hidden');
+                        successEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                } catch (err) {
+                    showError(err.message || 'Could not submit your request. Please try again.');
+                    setSending(false);
+                }
+            })();
+        });
     }
 
     if (document.readyState === 'loading') {
