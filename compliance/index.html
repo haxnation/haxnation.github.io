@@ -25,7 +25,7 @@
     <section class="section" id="documents">
       <div class="eyebrow">01 / document set</div><h2>Public documents</h2>
       <div class="grid">
-        <article class="card"><span class="tag">Scope</span><h3><a href="products.html">Product register</a></h3><p>Exact frontend/backend repositories, product functions, data surfaces and product-by-product coverage for the entire Haxnation ecosystem.</p></article>
+        <article class="card"><span class="tag">Scope</span><h3><a href="products.html">Product register</a></h3><p>Product functions, personal-data surfaces and product-by-product coverage for the entire Haxnation ecosystem.</p></article>
         <article class="card"><span class="tag">Notice</span><h3><a href="privacy-notice.html">Privacy notice</a></h3><p>What we collect, why we use it, where it goes, how long we keep it and how to contact us.</p></article>
         <article class="card"><span class="tag">Rights</span><h3><a href="your-rights.html">Your rights &amp; requests</a></h3><p>Access, correction, deletion, consent withdrawal, objections, portability and grievance handling.</p></article>
         <article class="card"><span class="tag">Tracking</span><h3><a href="cookies.html">Cookies &amp; storage</a></h3><p>Cookie, local-storage, session and third-party tracking inventory with audit gaps called out.</p></article>
@@ -41,22 +41,22 @@
 
     <section class="section" id="products">
       <div class="eyebrow">02 / complete product scope</div><h2>Every product in this publication</h2>
-      <p>Each row is a product-level scope boundary. Shared identity, infrastructure and vendors are documented separately because a product cannot be understood in isolation. See the <a class="text-link" href="products.html">product register</a> for exact repository links and product functions.</p>
-      <div class="table-wrap"><table><thead><tr><th>Product</th><th>Public surface / repository</th><th>Primary users</th><th>Known personal-data surface</th><th>Status</th></tr></thead><tbody>
-        <tr><td>Haxnation main website</td><td><code>haxnation/haxnation.github.io</code></td><td>Visitors, partners, sponsors, community members</td><td>Contact submissions, event interest, browser technical data, blog interactions</td><td><span class="status live">active</span></td></tr>
-        <tr><td>Haxnation Blog</td><td><code>haxnation/blog</code></td><td>Visitors, authors, contributors, administrators</td><td>Author profiles, article content, GitHub contribution metadata, technical data</td><td><span class="status live">active</span></td></tr>
-        <tr><td>Project Haxnation</td><td><code>haxnation/project-haxnation</code></td><td>Challenge authors, contributors, visitors, maintainers</td><td>Author identity, commits, issues, pull requests, repository logs</td><td><span class="status live">active</span></td></tr>
-        <tr><td>FOSS 2026 CTF</td><td><code>haxnation/foss-2026-ctf</code></td><td>Players, authors, maintainers, visitors</td><td>Browser progress, submissions, runner logs, GitHub metadata</td><td><span class="status live">active</span></td></tr>
-        <tr><td>Authentication</td><td><code>auth-frontend</code> + <code>auth-backend</code></td><td>Users, OAuth clients, administrators</td><td>Identity, credentials, profile, consent, sessions, privacy requests</td><td><span class="status review">review</span></td></tr>
-        <tr><td>Admin Portal</td><td><code>admin-frontend</code> + <code>admin-backend</code></td><td>Admins, moderators, community owners</td><td>Roles, communities, events, reviews, certificates, exports</td><td><span class="status review">review</span></td></tr>
-        <tr><td>CTF Platform</td><td><code>ctf-frontend</code> + <code>ctf-backend</code></td><td>Players, organisers, challenge authors</td><td>Submissions, attempts, scores, awards, hints, wallet addresses, sessions</td><td><span class="status review">review</span></td></tr>
-        <tr><td>Events Platform</td><td><code>events-frontend</code> + <code>events-backend</code></td><td>Attendees, organisers, speakers, partners</td><td>Registrations, attendance, certificates, credits, payment references, email</td><td><span class="status review">review</span></td></tr>
-        <tr><td>Games Platform</td><td><code>games</code> + <code>games-backend</code></td><td>Players, teams, organisers, admins</td><td>Team assignment, room activity, scans, scores, results, sessions</td><td><span class="status review">review</span></td></tr>
-        <tr><td>Jobs Platform</td><td><code>jobs-frontend</code> + <code>jobs-backend</code></td><td>Applicants, freelancers, company contacts, admins</td><td>CVs, skills, availability, project requests, reviews, bookings</td><td><span class="status review">review</span></td></tr>
-        <tr><td>Mailbox</td><td><code>mailbox</code> + <code>mailbox-backend</code></td><td>Mailbox users, senders, recipients, admins</td><td>Message bodies, headers, attachments, aliases, forwarding, audit logs</td><td><span class="status review">review</span></td></tr>
-        <tr><td>Payments</td><td><code>payment-backend</code></td><td>Payers, customers, merchants, service callers</td><td>Orders, amounts, statuses, gateway payloads, webhooks, audit data</td><td><span class="status review">review</span></td></tr>
-        <tr><td>HaxLearn Academy</td><td><code>study-frontend</code> + <code>study-backend</code></td><td>Learners, reviewers, course authors, certificate holders</td><td>Course access, review requests, feedback, exam attempts, certificates</td><td><span class="status review">review</span></td></tr>
-        <tr><td>Volunteer Platform</td><td><code>volunteer-frontend</code> + <code>volunteer-backend</code></td><td>Volunteers, community members, community admins</td><td>Memberships, tasks, evidence, points, tiers, invites, ledgers</td><td><span class="status review">review</span></td></tr>
+      <p>Each row is a product-level scope boundary. Shared identity, infrastructure and vendors are documented separately because a product cannot be understood in isolation. The detailed register describes each product’s function and personal-data surface without publishing internal service topology.</p>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th>Primary users</th><th>Known personal-data surface</th><th>Status</th></tr></thead><tbody>
+        <tr><td>Haxnation main website</td><td>Visitors, partners, sponsors, community members</td><td>Contact submissions, event interest, browser technical data, blog interactions</td><td><span class="status live">active</span></td></tr>
+        <tr><td>Haxnation Blog</td><td>Visitors, authors, contributors, administrators</td><td>Author profiles, article content, GitHub contribution metadata, technical data</td><td><span class="status live">active</span></td></tr>
+        <tr><td>Project Haxnation</td><td>Challenge authors, contributors, visitors, maintainers</td><td>Author identity, commits, issues, pull requests, repository logs</td><td><span class="status live">active</span></td></tr>
+        <tr><td>FOSS 2026 CTF</td><td>Players, authors, maintainers, visitors</td><td>Browser progress, submissions, runner logs, GitHub metadata</td><td><span class="status live">active</span></td></tr>
+        <tr><td>Authentication</td><td>Users, OAuth clients, administrators</td><td>Identity, credentials, profile, consent, sessions, privacy requests</td><td><span class="status review">review</span></td></tr>
+        <tr><td>Admin Portal</td><td>Admins, moderators, community owners</td><td>Roles, communities, events, reviews, certificates, exports</td><td><span class="status review">review</span></td></tr>
+        <tr><td>CTF Platform</td><td>Players, organisers, challenge authors</td><td>Submissions, attempts, scores, awards, hints, wallet addresses, sessions</td><td><span class="status review">review</span></td></tr>
+        <tr><td>Events Platform</td><td>Attendees, organisers, speakers, partners</td><td>Registrations, attendance, certificates, credits, payment references, email</td><td><span class="status review">review</span></td></tr>
+        <tr><td>Games Platform</td><td>Players, teams, organisers, admins</td><td>Team assignment, room activity, scans, scores, results, sessions</td><td><span class="status review">review</span></td></tr>
+        <tr><td>Jobs Platform</td><td>Applicants, freelancers, company contacts, admins</td><td>CVs, skills, availability, project requests, reviews, bookings</td><td><span class="status review">review</span></td></tr>
+        <tr><td>Mailbox</td><td>Mailbox users, senders, recipients, admins</td><td>Message bodies, headers, attachments, aliases, forwarding, audit logs</td><td><span class="status review">review</span></td></tr>
+        <tr><td>Payments</td><td>Payers, customers, merchants, service callers</td><td>Orders, amounts, statuses, gateway payloads, webhooks, audit data</td><td><span class="status review">review</span></td></tr>
+        <tr><td>HaxLearn Academy</td><td>Learners, reviewers, course authors, certificate holders</td><td>Course access, review requests, feedback, exam attempts, certificates</td><td><span class="status review">review</span></td></tr>
+        <tr><td>Volunteer Platform</td><td>Volunteers, community members, community admins</td><td>Memberships, tasks, evidence, points, tiers, invites, ledgers</td><td><span class="status review">review</span></td></tr>
       </tbody></table></div>
     </section>
 
