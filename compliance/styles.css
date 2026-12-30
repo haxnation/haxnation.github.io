@@ -103,9 +103,26 @@ code { background: #eef1f3; border: 1px solid #d5dbe0; padding: 1px 4px; }
 .site-footer a { color: var(--cyan); }
 .small { font-size: .87rem; color: #59636e; }
 .foot-small { color: #c8ced5; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.policy-page { max-width: none; padding: 0 0 90px; }
+.policy-hero { border-bottom: 3px solid var(--ink); background: rgba(255,255,255,.88); padding: 70px max(20px, calc((100vw - 900px) / 2)); }
+.policy-back { display: inline-flex; margin-bottom: 32px; color: var(--ink); font: 800 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+.policy-back:hover { color: #007f84; }
+.policy-hero h1 { max-width: none; margin-bottom: 28px; font-size: clamp(3.3rem, 9vw, 7.5rem); letter-spacing: -.075em; line-height: .88; }
+.title-block { display: inline-block; margin-top: 12px; padding: 8px 18px 12px; color: #fff; background: var(--ink); }
+.policy-date { display: inline-block; margin: 0; border: 3px solid var(--ink); background: #fff; padding: 10px 14px; box-shadow: 5px 5px 0 var(--ink); font: 800 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
+.policy-content { max-width: 900px; margin: auto; padding: 56px 20px 0; }
+.policy-lede { border: 3px solid var(--ink); background: var(--cyan); padding: 17px 20px; box-shadow: 5px 5px 0 var(--ink); font: 700 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.policy-meta { border: 3px solid var(--ink); background: #fff; padding: 17px 20px; box-shadow: 5px 5px 0 var(--ink); color: var(--muted); font: 700 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
+.policy-page .section { border: 3px solid var(--ink); background: var(--card); padding: 25px 28px; box-shadow: 6px 6px 0 var(--ink); }
+.policy-page .section .table-wrap { box-shadow: 3px 3px 0 var(--ink); }
+.policy-page .section + .section { margin-top: 40px; }
 @media (max-width: 800px) {
   .nav { align-items: flex-start; flex-direction: column; }
   .nav-links { justify-content: flex-start; }
   .card, .card.wide { grid-column: 1 / -1; }
   .page { padding-top: 38px; }
+  .policy-page { padding-top: 0; }
+  .policy-hero { padding: 46px 20px; }
+  .policy-content { padding-top: 38px; }
+  .policy-page .section { padding: 21px 18px; }
 }

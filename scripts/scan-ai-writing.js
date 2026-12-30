@@ -13,7 +13,7 @@ const SITE_ROOT = process.cwd();
 const SCAN_FILES = [
     'index.html',
     'contact_card.html',
-    'privacy-policy.html',
+    'compliance/privacy-notice.html',
     'refund-policy.html',
     'terms-and-conditions.html',
     'services/index.html',
