@@ -6,9 +6,9 @@
     var TAB_ACTIVE = 'tab-btn active text-ink bg-cyan border-2 border-ink px-4 py-2 shadow-[4px_4px_0_0_#0b0b0b] transition-all whitespace-nowrap';
     var TAB_INACTIVE = 'tab-btn text-gray-500 bg-white border-2 border-ink px-4 py-2 shadow-[2px_2px_0_0_#0b0b0b] hover:text-ink transition-all whitespace-nowrap';
 
-    // Same contact endpoint the main-page form used before the redesign
-    // (commit 49fb878: https://l5cl23mqncjnwldjv63i7bd4rm0srncu.lambda-url.ap-south-1.on.aws).
-    var CONTACT_ENDPOINT = 'https://l5cl23mqncjnwldjv63i7bd4rm0srncu.lambda-url.ap-south-1.on.aws';
+    // Contact endpoint: Go mailer Lambda Function URL (haxnation/mailer,
+    // replaces the old Node Lambda from commit 49fb878).
+    var CONTACT_ENDPOINT = 'https://2j755wzqr54irb6zndslpgrnfe0flopk.lambda-url.ap-south-1.on.aws';
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     function setTab(group, name) {
