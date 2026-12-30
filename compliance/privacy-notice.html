@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy Notice | Haxnation</title><meta name="description" content="Haxnation ecosystem privacy notice covering websites, identity, communities, events, CTFs, games, jobs, mailbox, payments, learning and volunteering."><link rel="stylesheet" href="/compliance/styles.css"></head>
+<body>
+  <header class="site-header"><nav class="nav" aria-label="Compliance navigation"><a class="brand" href="/">Hax<span>nation</span> / Compliance</a><div class="nav-links"><a href="/compliance/">Hub</a><a href="privacy-notice.html" aria-current="page">Privacy notice</a><a href="your-rights.html">Your rights</a><a href="cookies.html">Cookies</a></div></nav></header>
+  <main class="page">
+    <div class="eyebrow">Public notice / cross-product scope</div><h1>Privacy notice</h1>
+    <p class="lede">This notice describes how Haxnation handles personal data across its public websites and connected products. It is deliberately written as an ecosystem notice because identity, events, learning, community, payments and security records may cross product boundaries.</p>
+    <p class="meta">Version 0.1 · last reviewed 28 December 2026 · controller identity and legal sign-off pending confirmation</p>
+    <div class="callout warning"><strong>Publication status.</strong> This is a public operational draft based on repository discovery. We have not filled in a legal entity name, registered address, DPO or EU/UK representative because those details were not established by the source systems. Those details must be confirmed by the responsible organisation before this notice is treated as a final statutory notice.</div>
+
+    <section class="section"><div class="eyebrow">01 / who this covers</div><h2>Scope and controller contact</h2>
+      <p><strong>Organisation / controller:</strong> Haxnation (public brand; exact legal entity to be confirmed).</p>
+      <p><strong>Privacy contact:</strong> <a class="text-link" href="mailto:corphaxnation@gmail.com">corphaxnation@gmail.com</a>.</p>
+      <p>This notice covers haxnation.github.io and the products listed in the <a class="text-link" href="index.html#products">ecosystem register</a>. A product may operate as an independent application, but requests and deletion decisions may need to propagate through shared identity, administration, payments, email, logs, backups and external processors.</p>
+      <p>Some integrations may make the other provider an independent controller or joint controller rather than a processor. The role must be assessed for each integration and is not decided by this notice alone.</p>
+    </section>
+
+    <section class="section"><div class="eyebrow">02 / collection</div><h2>What we may collect</h2>
+      <div class="table-wrap"><table><thead><tr><th>Category</th><th>Examples</th><th>Where it appears</th><th>Why it matters</th></tr></thead><tbody>
+        <tr><td>Identity and contact</td><td>Name, email, phone, username, organisation, profile fields</td><td>Authentication, contact, events, jobs, community, volunteer</td><td>Accounts, communication, participation, support and access control</td></tr>
+        <tr><td>Authentication and security</td><td>Password hash or credential material, OIDC subject, tokens, sessions, MFA/security events, IP and user agent</td><td>Authentication, every authenticated backend, logs</td><td>Sign-in, session security, fraud prevention, incident investigation</td></tr>
+        <tr><td>Product activity</td><td>Attempts, submissions, scores, progress, attendance, scans, room activity, points, reviews, certificates</td><td>CTF, games, events, HaxLearn, volunteer, admin</td><td>Deliver the product, issue results, moderate and keep records</td></tr>
+        <tr><td>Applications and content</td><td>CVs, skills, availability, messages, attachments, feedback, challenge content, evidence, support requests</td><td>Jobs, mailbox, learning, volunteer, blog, repositories</td><td>Provide the requested service and handle user-generated content</td></tr>
+        <tr><td>Financial and transaction references</td><td>Order ID, amount, currency, status, gateway reference, webhook and reconciliation data</td><td>Payments, events, services, sponsorship</td><td>Process, reconcile, refund and audit transactions; card data should remain with the gateway where possible</td></tr>
+        <tr><td>Technical and derived data</td><td>IP address, device/browser data, timestamps, logs, identifiers, aggregate scores and risk signals</td><td>Websites, APIs, cloud infrastructure, security systems</td><td>Availability, diagnostics, security, abuse prevention and service improvement</td></tr>
+      </tbody></table></div>
+      <p class="small">A field can be personal data even when it has no name. IP addresses, persistent identifiers, account IDs, wallet addresses, device data and combinations of technical events may identify or single out a person.</p>
+    </section>
+
+    <section class="section"><div class="eyebrow">03 / use</div><h2>Purposes and legal-basis review</h2>
+      <p>We use data to create and secure accounts, operate products, register participants, deliver certificates, run competitions and games, process or reconcile payments, communicate with users, moderate communities, respond to support and privacy requests, protect services, and meet legal or accounting obligations.</p>
+      <p>For GDPR-scoped processing, the appropriate Article 6 basis must be selected activity by activity. Contract necessity, legal obligation, legitimate interests and consent are not interchangeable. For India’s DPDP framework, the product owner must identify consent or an applicable legitimate use under the Act and applicable Rules. The central register records this as an open implementation task rather than pretending that every activity is consent-based.</p>
+      <div class="table-wrap"><table><thead><tr><th>Processing example</th><th>Likely basis to assess</th><th>Decision required</th></tr></thead><tbody>
+        <tr><td>Account creation and sign-in</td><td>Contract / consent where required by the flow; legitimate interests for security controls</td><td>Confirm per identity flow and jurisdiction</td></tr>
+        <tr><td>Event, course, CTF or game participation</td><td>Contract or requested service; legal obligation for some records</td><td>Separate optional marketing and public leaderboard choices</td></tr>
+        <tr><td>Marketing, optional analytics or personalisation</td><td>Consent or another documented basis, depending on jurisdiction and technology</td><td>Implement granular preference records and withdrawal</td></tr>
+        <tr><td>Security monitoring and abuse prevention</td><td>Legitimate interests / security necessity; legal obligations may apply</td><td>Document proportionality, retention and access limits</td></tr>
+        <tr><td>Payment and reconciliation</td><td>Contract and legal/accounting obligation</td><td>Map gateway role, statutory retention and deletion exceptions</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="section"><div class="eyebrow">04 / sharing</div><h2>Recipients and transfers</h2>
+      <p>Data may move between Haxnation products when needed for shared identity, authorization, event or course delivery, administration, certificates, payment reconciliation, email delivery, security or deletion. External providers identified in the register include AWS, Google OAuth/Sheets/Drive, email delivery infrastructure, PhonePe, Cashfree, Cal.com, GitHub Actions and Web3/JSON-RPC providers. The exact service, region, role, subprocessor chain, DPA and transfer mechanism must be confirmed for each deployment.</p>
+      <p>We do not sell personal data. Any “sharing” statement here includes processors, infrastructure providers, payment providers, user-selected integrations and legally required disclosures. Public leaderboards, certificates, repository contributions and community content may be visible to other users when the product design or user action makes that content public; the product owner must provide a clear choice where the publication is optional.</p>
+      <p>International transfer safeguards are documented per vendor rather than assumed from a provider’s brand. See <a class="text-link" href="third-parties.html">third parties and transfers</a>.</p>
+    </section>
+
+    <section class="section"><div class="eyebrow">05 / lifecycle</div><h2>Retention, deletion and backups</h2>
+      <p>We keep data only for the period needed for the purpose, security, dispute handling, accounting, legal obligations and restoration processes. Retention is not a single ecosystem-wide number. Known service-specific rules and open decisions are published in the <a class="text-link" href="retention.html">retention register</a>.</p>
+      <p>Deleting an account may require coordinated deletion or de-identification in identity, product records, shared tables, mailbox content, payment references, logs, backups and third-party systems. Some records may be retained where law or legitimate security needs require it, with access restricted and the reason recorded.</p>
+    </section>
+
+    <section class="section"><div class="eyebrow">06 / rights and safeguards</div><h2>Your choices and rights</h2>
+      <p>Depending on the law and context, you may have rights to information, access, correction, deletion, restriction, objection, portability, withdrawal of consent, and grievance or complaint. India’s DPDP rights and GDPR rights are not identical; the applicable route will be assessed from your situation.</p>
+      <p>Submit a request at <a class="text-link" href="your-rights.html">Your rights &amp; requests</a> or email <a class="text-link" href="mailto:corphaxnation@gmail.com">corphaxnation@gmail.com</a>. We may ask for reasonable identity verification. We will not use an identity document for unrelated purposes and will record the request, scope, decision, deadline and any lawful reason for refusal or limitation.</p>
+      <p>We aim to respond within the time required by the applicable law. GDPR requests ordinarily have a one-month response period, subject to the Regulation’s extension rules. DPDP response handling will follow the Act, applicable Rules, notified timelines and the published grievance process in force when the request is received.</p>
+    </section>
+
+    <section class="section"><div class="eyebrow">07 / special situations</div><h2>Children, sensitive data and automated decisions</h2>
+      <p>Do not submit health, biometric, government-ID, financial-card, private-key or other sensitive information unless the product specifically requires it and provides an appropriate notice. High-risk processing, profiling, automated decisions, age assurance and child data require separate assessment.</p>
+      <p>Several products are educational, gaming or competition-oriented. The <a class="text-link" href="children.html">children and young users page</a> records age, parental-consent and no-targeted-advertising controls that must be confirmed for each product.</p>
+    </section>
+
+    <section class="section"><div class="eyebrow">08 / changes</div><h2>Notice versioning</h2><p>We will record material changes with a version, date, affected products, reason for change and any required re-consent or notice. This notice links to the operational registers so an update to one product does not silently change the description of another.</p><div class="callout"><strong>Questions?</strong> Contact <a class="text-link" href="mailto:corphaxnation@gmail.com">corphaxnation@gmail.com</a> and identify the product, account email (if relevant), country and request type. Never send a password, payment-card number, private key or one-time code.</div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><div><strong>HAXNATION / PRIVACY NOTICE</strong><div class="foot-small">Version 0.1 · <a href="index.html">Compliance hub</a></div></div><div class="foot-small"><a href="your-rights.html">Your rights</a> · <a href="processing.html">Processing</a> · <a href="third-parties.html">Vendors</a> · <a href="mailto:corphaxnation@gmail.com">Contact</a></div></div></footer>
+</body></html>
