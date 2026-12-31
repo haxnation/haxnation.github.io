@@ -1,0 +1,118 @@
+/* Haxnation cookie consent banner (shared by all public pages).
+   Neo-brutalist: black borders, cyan #5ce1e6, hard shadows.
+   Fonts/colours inherit the host page where possible; no webfonts loaded. */
+.hx-consent {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9999;
+    max-width: 44rem;
+    margin: 0 auto;
+    background: #ffffff;
+    color: #0b0b0b;
+    border: 3px solid #0b0b0b;
+    box-shadow: 8px 8px 0 0 #0b0b0b;
+    padding: 20px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.hx-consent[hidden] { display: none !important; }
+.hx-consent-title {
+    margin: 0 0 8px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.125rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.hx-consent-title:focus { outline: 3px solid #5ce1e6; outline-offset: 2px; }
+.hx-consent-text { margin: 0 0 16px; font-size: 0.875rem; line-height: 1.6; color: #333333; }
+.hx-consent-text a { color: #0b0b0b; font-weight: 700; }
+.hx-consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hx-consent-btn {
+    flex: 1 1 9rem;
+    appearance: none;
+    border: 2px solid #0b0b0b;
+    padding: 10px 14px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #0b0b0b;
+    background: #ffffff;
+    box-shadow: 4px 4px 0 0 #0b0b0b;
+    cursor: pointer;
+}
+.hx-consent-btn:hover { background: #5ce1e6; }
+.hx-consent-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 #0b0b0b; }
+.hx-consent-btn:focus-visible { outline: 3px solid #5ce1e6; outline-offset: 2px; }
+.hx-consent-btn-primary { background: #5ce1e6; }
+.hx-consent-btn-primary:hover { background: #ffffff; }
+.hx-consent-panel {
+    margin-top: 16px;
+    border-top: 2px solid #0b0b0b;
+    padding-top: 14px;
+}
+.hx-consent-panel[hidden] { display: none !important; }
+.hx-consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.hx-consent-row input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #0b0b0b; }
+.hx-consent-row input[type="checkbox"]:focus-visible { outline: 3px solid #5ce1e6; outline-offset: 2px; }
+.hx-consent-row-label { font-weight: 700; display: block; }
+.hx-consent-row-desc { color: #555555; display: block; font-size: 0.8125rem; }
+.hx-consent-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border: 2px solid #0b0b0b;
+    background: #5ce1e6;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.hx-consent-save-row { margin-top: 14px; display: flex; }
+.hx-consent-save-row .hx-consent-btn { flex: 1 1 auto; }
+
+/* "Cookie settings" reopen control (footer buttons carry text-gray-400 styling
+   on the dark main-site footer; this keeps the button looking like its peers). */
+.hx-consent-settings-link {
+    font: inherit;
+    color: #9ca3af;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+.hx-consent-settings-link:hover { color: #5ce1e6; text-decoration: underline; }
+.hx-consent-settings-link:focus-visible { outline: 3px solid #5ce1e6; outline-offset: 2px; }
+
+/* Project Haxnation sim pages: injected footer holding the reopen control. */
+.hx-consent-footer {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 24px 32px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+}
+.hx-consent-footer .hx-consent-settings-link {
+    color: #0b0b0b;
+    text-decoration: underline;
+}
+.hx-consent-footer .hx-consent-settings-link:hover { color: #007a80; }
+
+@media (max-width: 640px) {
+    .hx-consent { left: 10px; right: 10px; bottom: 10px; padding: 16px; box-shadow: 5px 5px 0 0 #0b0b0b; }
+    .hx-consent-actions { flex-direction: column; }
+    .hx-consent-btn { width: 100%; }
+}

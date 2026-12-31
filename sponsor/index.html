@@ -53,6 +53,7 @@
             scroll-behavior: smooth;
         }
     </style>
+    <link rel="stylesheet" href="/assets/consent.css">
 </head>
 
 <body id="top" class="bg-canvas text-ink font-sans min-h-screen antialiased selection:bg-cyan selection:text-ink smooth-scroll">
@@ -430,6 +431,7 @@
                 </div>
                 <div class="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6 font-mono text-xs">
                     <a href="/compliance/privacy-notice.html" class="text-gray-400 hover:text-cyan transition-colors">Privacy Notice</a>
+                    <button type="button" data-cookie-settings class="hx-consent-settings-link">Cookie settings</button>
                     <a href="/compliance/" class="text-gray-400 hover:text-cyan transition-colors">Privacy &amp; Compliance</a>
                     <a href="/compliance/policies.html" class="text-gray-400 hover:text-cyan transition-colors">Policy Center</a>
                     <a href="/terms-and-conditions.html" class="text-gray-400 hover:text-cyan transition-colors">Terms &amp; Conditions</a>
@@ -461,5 +463,6 @@
             });
         });
     </script>
+<script src="/assets/consent.js"></script>
 </body>
 </html>
