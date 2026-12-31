@@ -12,10 +12,10 @@
  * declarative hooks a page already provides:
  *   <script data-analytics-src="https://vendor.example/a.js"></script>
  *   <script data-marketing-src="https://vendor.example/m.js"></script>
- * The current public pages declare no such hooks (they use no analytics
- * vendor), so opt-in currently loads nothing extra; the mechanism exists so
- * a vendor is never loaded before consent if one is added later. Revoking
- * consent removes any scripts this file injected for that category.
+ * The public pages declare one hook: the Cloudflare Web Analytics beacon
+ * (data-analytics-src with a data-cf-beacon token), loaded only after
+ * analytics opt-in. Revoking consent removes scripts injected for that
+ * category.
  *
  * Reopen/withdraw: any control with [data-cookie-settings] reopens the
  * preferences. Also exposed as window.HaxnationConsent.open().
@@ -70,6 +70,8 @@
             script.src = hook.getAttribute('data-' + category + '-src');
             script.async = true;
             script.setAttribute('data-hx-' + category + '-vendor', '');
+            var cfBeacon = hook.getAttribute('data-cf-beacon');
+            if (cfBeacon) script.setAttribute('data-cf-beacon', cfBeacon);
             (document.head || document.documentElement).appendChild(script);
         });
     }
