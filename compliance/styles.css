@@ -30,28 +30,49 @@ body::before {
   background-size: 32px 32px;
 }
 a { color: inherit; }
+.hidden { display: none !important; }
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  border-bottom: 3px solid var(--ink);
-  background: rgba(255,255,255,.96);
-  backdrop-filter: blur(8px);
+  z-index: 50;
+  border-bottom: 2px solid var(--ink);
+  background: #fff;
 }
-.nav {
-  max-width: 1180px;
+/* Main header — mirrors the haxnation.org homepage header */
+.main-nav-inner {
+  max-width: 1280px;
   margin: auto;
-  padding: 14px 20px;
+  padding: 0 32px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
-.brand { font-weight: 900; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
-.brand span { color: #079aa0; }
-.nav-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
-.nav-links a { text-decoration: none; border-bottom: 3px solid transparent; }
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: #007f84; border-color: var(--cyan); }
+.brand-logo { display: flex; align-items: center; flex-shrink: 0; }
+.brand-logo img { height: 24px; width: auto; display: block; object-fit: contain; }
+.main-links { display: flex; align-items: center; gap: 20px; font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
+.main-links a { color: var(--ink); text-decoration: none; border-bottom: 4px solid transparent; padding-bottom: 4px; white-space: nowrap; transition: color .15s, border-color .15s; }
+.main-links a:hover { color: #2bb3ba; border-color: var(--cyan); }
+.main-links a[aria-current="page"] { color: #007f84; border-color: var(--cyan); }
+.btn-contact {
+  font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase; letter-spacing: .1em;
+  background: var(--cyan); color: var(--ink) !important;
+  border: 2px solid var(--ink) !important; border-bottom: 2px solid var(--ink) !important;
+  padding: 8px 16px; margin-left: 16px;
+  box-shadow: 4px 4px 0 0 var(--ink);
+  transition: transform .075s, box-shadow .075s;
+}
+.btn-contact:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--ink); }
+.menu-btn { display: none; color: var(--ink); background: #fff; border: 2px solid var(--ink); padding: 4px; box-shadow: 2px 2px 0 0 var(--ink); cursor: pointer; }
+.menu-btn svg { width: 24px; height: 24px; display: block; }
+.mobile-menu { border-bottom: 2px solid var(--ink); background: #fff; padding: 8px 16px 12px; }
+.mobile-menu a { display: block; padding: 8px 12px; font: 700 14px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; color: var(--ink); text-decoration: none; border: 2px solid transparent; }
+.mobile-menu a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.mobile-menu .btn-contact { display: block; text-align: center; margin: 8px 12px; }
+/* Mobile menu marks the current compliance page like the desktop bar */
+.mobile-menu a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .page { max-width: 1180px; margin: auto; padding: 62px 20px 90px; }
 .eyebrow { font: 800 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .16em; color: #007f84; }
 h1, h2, h3 { line-height: 1.1; margin-top: 0; }
@@ -116,9 +137,13 @@ code { background: #eef1f3; border: 1px solid #d5dbe0; padding: 1px 4px; }
 .policy-page .section { border: 3px solid var(--ink); background: var(--card); padding: 25px 28px; box-shadow: 6px 6px 0 var(--ink); }
 .policy-page .section .table-wrap { box-shadow: 3px 3px 0 var(--ink); }
 .policy-page .section + .section { margin-top: 40px; }
-@media (max-width: 800px) {
-  .nav { align-items: flex-start; flex-direction: column; }
-  .nav-links { justify-content: flex-start; }
+/* The compliance link list is long, so it collapses to a hamburger earlier than the main site */
+@media (max-width: 1229px) {
+  .main-links { display: none; }
+  .menu-btn { display: block; }
+}
+@media (max-width: 767px) {
+  .main-nav-inner { padding-left: 16px; padding-right: 16px; }
   .card, .card.wide { grid-column: 1 / -1; }
   .page { padding-top: 38px; }
   .policy-page { padding-top: 0; }
